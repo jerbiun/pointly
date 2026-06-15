@@ -1,0 +1,19 @@
+{
+    "name": "Pointly Famille",
+    "short_name": "Pointly",
+    "description": "Taches, points et recompenses pour les familles en Tunisie",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#fbfaf6",
+    "theme_color": "#0f766e",
+    "orientation": "portrait-primary",
+    "lang": "fr-TN",
+    "icons": [
+        {
+            "src": "/wave/favicon.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}
