@@ -17,7 +17,7 @@ function createProPlan(): Plan
 {
     $role = Role::firstOrCreate(['name' => 'pro', 'guard_name' => 'web']);
 
-    return Plan::firstOrCreate(
+    return Plan::updateOrCreate(
         ['name' => 'Pro'],
         [
             'description' => 'Pro plan',

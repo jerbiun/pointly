@@ -9,6 +9,7 @@ use App\Models\HouseholdMember;
 use App\Models\LocalPaymentMethodConfig;
 use App\Models\User;
 use App\Services\LocalPaymentService;
+use Database\Seeders\LocalPaymentMethodConfigSeeder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Permission\Models\Role;
@@ -16,7 +17,7 @@ use Wave\Plan;
 
 function seedLocalPaymentMethods(): void
 {
-    (new \Database\Seeders\LocalPaymentMethodConfigSeeder)->run();
+    (new LocalPaymentMethodConfigSeeder())->run();
 
     LocalPaymentMethodConfig::where('slug', LocalPaymentMethod::D17)->update([
         'enabled' => true,
@@ -31,7 +32,7 @@ function createTunisiaProPlan(): Plan
 {
     $role = Role::firstOrCreate(['name' => 'pro', 'guard_name' => 'web']);
 
-    return Plan::firstOrCreate(
+    return Plan::updateOrCreate(
         ['name' => 'Pro'],
         [
             'description' => 'Pro plan',

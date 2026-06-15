@@ -84,7 +84,7 @@ class RewardCardCodeService
                 'activated_by_user_id' => $user->id,
             ]);
 
-            $this->app(ProSubscriptionService::class)->extend($user, $code->pro_duration_months, 'reward_card');
+            app(ProSubscriptionService::class)->extend($user, $code->pro_duration_months, 'reward_card');
 
             return $code->fresh();
         });
