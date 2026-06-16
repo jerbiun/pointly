@@ -12,11 +12,11 @@ class SetLocale
     {
         $locale = $request->user()?->locale
             ?? $request->cookie('locale')
-            ?? $request->getPreferredLanguage(['fr', 'ar'])
-            ?? 'fr';
+            ?? $request->getPreferredLanguage(['ar', 'fr'])
+            ?? 'ar';
 
-        if (! in_array($locale, ['fr', 'ar'], true)) {
-            $locale = 'fr';
+        if (! in_array($locale, ['ar', 'fr'], true)) {
+            $locale = 'ar';
         }
 
         app()->setLocale($locale);

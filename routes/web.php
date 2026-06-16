@@ -12,6 +12,19 @@
 */
 
 use Wave\Facades\Wave;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Cookie;
 
 // Wave routes
 Wave::routes();
+
+Route::get('/lang/{locale}', function ($locale) {
+    if (! in_array($locale, ['fr', 'ar'], true)) {
+        $locale = 'ar';
+    }
+    Cookie::queue('locale', $locale, 60 * 24 * 365);
+    if (auth()->check()) {
+        auth()->user()->update(['locale' => $locale]);
+    }
+    return redirect()->back();
+});
