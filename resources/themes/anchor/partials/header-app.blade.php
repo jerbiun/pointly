@@ -9,6 +9,7 @@
             </div>
             <div class="flex flex-grow justify-end -my-2 -mr-2 md:hidden">
                 <div x-data="{ open: false }" class="relative mr-2">
+                    <span class="bg-red-500 text-white text-[8px]">DEBUG</span>
                     <button x-on:click="open = !open" class="flex items-center text-zinc-700 dark:text-zinc-200 hover:text-zinc-900 px-3 py-2 bg-gray-100 rounded-full text-xs font-bold">
                         {{ strtoupper(app()->getLocale()) }}
                     </button>

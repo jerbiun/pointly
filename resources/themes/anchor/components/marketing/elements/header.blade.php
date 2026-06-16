@@ -23,6 +23,17 @@
             </nav>
 
             <div class="hidden items-center gap-3 md:flex">
+                <div x-data="{ open: false }" class="relative">
+                    <button x-on:click="open = !open" class="flex items-center text-slate-700 hover:text-slate-950 font-bold text-sm">
+                        {{ strtoupper(app()->getLocale()) }}
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div x-show="open" @click.away="open = false" class="absolute right-0 mt-2 w-24 bg-white shadow-lg rounded-md p-1 z-50 text-sm border border-slate-100" style="display: none;">
+                        <a href="{{ route('locale.switch', 'ar') }}" class="block py-1 px-2 hover:bg-gray-100">AR</a>
+                        <a href="{{ route('locale.switch', 'en') }}" class="block py-1 px-2 hover:bg-gray-100">EN</a>
+                        <a href="{{ route('locale.switch', 'fr') }}" class="block py-1 px-2 hover:bg-gray-100">FR</a>
+                    </div>
+                </div>
                 @guest
                     <a href="{{ route('login') }}" wire:navigate class="rounded-full px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-white hover:text-slate-950">
                         Connexion
@@ -43,12 +54,14 @@
                 class="grid h-11 w-11 place-items-center rounded-full border border-slate-200 bg-white text-slate-800 shadow-sm md:hidden"
                 aria-label="Open menu"
             >
-                <svg x-show="!mobileMenuOpen" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
-                </svg>
-                <svg x-show="mobileMenuOpen" x-cloak class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 18 6M6 6l12 12" />
-                </svg>
+                <div x-data="{ open: false }" class="relative">
+                    <button x-on:click.stop="open = !open" class="text-xs font-bold">{{ strtoupper(app()->getLocale()) }}</button>
+                    <div x-show="open" @click.away="open = false" class="absolute right-0 mt-8 w-20 bg-white shadow-lg rounded-md p-1 z-50 text-xs border border-slate-100" style="display: none;">
+                        <a href="{{ route('locale.switch', 'ar') }}" class="block py-1 px-2 hover:bg-gray-100">AR</a>
+                        <a href="{{ route('locale.switch', 'en') }}" class="block py-1 px-2 hover:bg-gray-100">EN</a>
+                        <a href="{{ route('locale.switch', 'fr') }}" class="block py-1 px-2 hover:bg-gray-100">FR</a>
+                    </div>
+                </div>
             </button>
         </div>
 
