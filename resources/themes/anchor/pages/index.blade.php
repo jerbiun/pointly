@@ -5,247 +5,360 @@
     if (request()->has('ref')) {
         session(['referral_code' => request('ref')]);
     }
+
+    $demoSlides = [
+        [
+            'headline' => __('pointly.marketing.demo.slides.control.title'),
+            'body' => __('pointly.marketing.demo.slides.control.body'),
+            'screen' => 'parent',
+        ],
+        [
+            'headline' => __('pointly.marketing.demo.slides.taps.title'),
+            'body' => __('pointly.marketing.demo.slides.taps.body'),
+            'screen' => 'log',
+        ],
+        [
+            'headline' => __('pointly.marketing.demo.slides.kid.title'),
+            'body' => __('pointly.marketing.demo.slides.kid.body'),
+            'screen' => 'kid',
+        ],
+    ];
+
+    $testimonials = [
+        ['text' => __('pointly.marketing.testimonials.items.0.text'), 'name' => 'Sarah M.', 'role' => __('pointly.marketing.testimonials.items.0.role')],
+        ['text' => __('pointly.marketing.testimonials.items.1.text'), 'name' => 'James T.', 'role' => __('pointly.marketing.testimonials.items.1.role')],
+        ['text' => __('pointly.marketing.testimonials.items.2.text'), 'name' => 'Priya K.', 'role' => __('pointly.marketing.testimonials.items.2.role')],
+    ];
+
+    $valueBlocks = [
+        [
+            'title' => __('pointly.marketing.value.blocks.parents.title'),
+            'copy' => __('pointly.marketing.value.blocks.parents.copy'),
+            'points' => [
+                __('pointly.marketing.value.blocks.parents.points.0'),
+                __('pointly.marketing.value.blocks.parents.points.1'),
+                __('pointly.marketing.value.blocks.parents.points.2'),
+            ],
+        ],
+        [
+            'title' => __('pointly.marketing.value.blocks.kids.title'),
+            'copy' => __('pointly.marketing.value.blocks.kids.copy'),
+            'points' => [
+                __('pointly.marketing.value.blocks.kids.points.0'),
+                __('pointly.marketing.value.blocks.kids.points.1'),
+                __('pointly.marketing.value.blocks.kids.points.2'),
+            ],
+        ],
+    ];
+
+    $onboardingSteps = [
+        ['emoji' => '🏠', 'title' => __('pointly.marketing.onboarding.steps.0.title'), 'copy' => __('pointly.marketing.onboarding.steps.0.copy')],
+        ['emoji' => '✅', 'title' => __('pointly.marketing.onboarding.steps.1.title'), 'copy' => __('pointly.marketing.onboarding.steps.1.copy')],
+        ['emoji' => '🎉', 'title' => __('pointly.marketing.onboarding.steps.2.title'), 'copy' => __('pointly.marketing.onboarding.steps.2.copy')],
+        ['emoji' => '📈', 'title' => __('pointly.marketing.onboarding.steps.3.title'), 'copy' => __('pointly.marketing.onboarding.steps.3.copy')],
+    ];
+
+    $faqs = [
+        ['q' => __('pointly.marketing.faq.items.0.q'), 'a' => __('pointly.marketing.faq.items.0.a')],
+        ['q' => __('pointly.marketing.faq.items.1.q'), 'a' => __('pointly.marketing.faq.items.1.a')],
+        ['q' => __('pointly.marketing.faq.items.2.q'), 'a' => __('pointly.marketing.faq.items.2.a')],
+        ['q' => __('pointly.marketing.faq.items.3.q'), 'a' => __('pointly.marketing.faq.items.3.a')],
+        ['q' => __('pointly.marketing.faq.items.4.q'), 'a' => __('pointly.marketing.faq.items.4.a')],
+        ['q' => __('pointly.marketing.faq.items.5.q'), 'a' => __('pointly.marketing.faq.items.5.a')],
+    ];
 ?>
 
 <x-layouts.marketing
     :seo="[
-        'title' => 'Pointly Famille - Taches, points et recompenses pour les familles',
-        'description' => 'Une application familiale bilingue francais/arabe pour suivre les taches, les points, les habitudes et les recompenses.',
+        'title' => __('pointly.marketing.seo.title'),
+        'description' => __('pointly.marketing.seo.description'),
         'image' => url('/og_image.png'),
         'type' => 'website'
     ]"
 >
-    <section class="bg-[#fbfaf6]">
-        @if(session('referral_code') || request('ref'))
-            <div class="border-b border-teal-200 bg-teal-50 px-4 py-3 text-center text-sm font-bold text-teal-900">
-                {{ __('pointly.referrals.banner') }}
+    @if(session('referral_code') || request('ref'))
+        <div class="border-b border-[#f5a623]/30 bg-[#fff8ec] px-4 py-3 text-center text-sm font-bold text-[#2a2622]">
+            {{ __('pointly.referrals.banner') }}
+        </div>
+    @endif
+
+    {{-- Hero --}}
+    <section class="pointly-hero-section bg-[#faf8f5]">
+        <div class="mx-auto max-w-3xl">
+            <div class="pointly-hero-toast">
+                <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#ffe9d4] text-base">🦁</div>
+                <span class="text-[0.8125rem] font-bold text-[#2a2622]">{{ __('pointly.marketing.hero.toast') }}</span>
+                <span class="text-[0.8125rem] font-bold text-[#f5a623]">+10 pts ⭐</span>
             </div>
-        @endif
-        <x-container>
-            <div class="grid min-h-[calc(100svh-5rem)] items-center gap-12 py-10 lg:grid-cols-[1fr_0.92fr] lg:py-16">
-                <div class="max-w-3xl">
-                    <div class="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-teal-800">
-                        <span class="h-2 w-2 rounded-full bg-teal-600"></span>
-                        Tunisie - Francais + العربية
-                    </div>
 
-                    <h1 class="mt-7 max-w-4xl text-5xl font-black leading-[0.98] tracking-tight text-slate-950 sm:text-6xl lg:text-7xl">
-                        Les taches deviennent des points. Les points deviennent des habitudes.
-                    </h1>
+            <h1 class="pointly-hero-h1 font-display">
+                <span class="relative inline-block">
+                    {{ __('pointly.marketing.hero.title_line_1') }}
+                    <span class="pointly-hero-underline">
+                        <svg viewBox="0 0 200 14" width="200" height="14" aria-hidden="true">
+                            <path d="M4 8 Q 50 2, 100 6 T 196 8" fill="none" stroke="#F5A623" stroke-width="3.5" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                </span>
+                <br>
+                {{ __('pointly.marketing.hero.title_line_2') }}
+            </h1>
 
-                    <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-                        Pointly Famille aide les parents a valider les taches, suivre les efforts et offrir des recompenses claires. Les enfants ont leur propre lien, sans email ni compte.
-                    </p>
+            <p class="pointly-hero-sub">
+                {{ __('pointly.marketing.hero.subtitle') }}
+            </p>
 
-                    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                        <a href="{{ route('register') }}" wire:navigate class="inline-flex items-center justify-center rounded-full bg-slate-950 px-6 py-4 text-sm font-black text-white shadow-sm transition hover:bg-teal-800">
-                            Creer ma famille
-                        </a>
-                        <a href="#how-it-works" class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-4 text-sm font-black text-slate-800 transition hover:border-slate-950">
-                            Voir le fonctionnement
-                        </a>
-                    </div>
+            <a href="{{ route('register') }}" wire:navigate class="pointly-cta-btn">{{ __('pointly.marketing.hero.cta') }}</a>
 
-                    <div class="mt-8 grid max-w-xl grid-cols-3 gap-3 text-sm">
-                        <div class="border-l-4 border-teal-500 bg-white px-4 py-3 shadow-sm">
-                            <div class="font-black text-slate-950">2 min</div>
-                            <div class="text-xs font-semibold text-slate-500">pour demarrer</div>
-                        </div>
-                        <div class="border-l-4 border-rose-500 bg-white px-4 py-3 shadow-sm">
-                            <div class="font-black text-slate-950">0 compte</div>
-                            <div class="text-xs font-semibold text-slate-500">pour enfant</div>
-                        </div>
-                        <div class="border-l-4 border-amber-500 bg-white px-4 py-3 shadow-sm">
-                            <div class="font-black text-slate-950">TND</div>
-                            <div class="text-xs font-semibold text-slate-500">pret localement</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="relative mx-auto w-full max-w-md lg:max-w-lg">
-                    <div class="absolute -right-4 top-8 hidden border border-slate-200 bg-white px-4 py-3 shadow-sm sm:block">
-                        <p class="text-xs font-black uppercase tracking-[0.18em] text-slate-400">Parent</p>
-                        <p class="mt-1 text-sm font-black text-slate-950">3 taches validees aujourd'hui</p>
-                    </div>
-
-                    <div class="border border-slate-200 bg-white p-3 shadow-2xl">
-                        <div class="border border-slate-200 bg-[#eef8f5] p-4">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="text-xs font-black uppercase tracking-[0.18em] text-teal-800">Tableau familial</p>
-                                    <h2 class="mt-1 text-2xl font-black text-slate-950">Famille Ben Salem</h2>
-                                </div>
-                                <div class="grid h-12 w-12 place-items-center rounded-full bg-slate-950 text-lg font-black text-white">P</div>
-                            </div>
-
-                            <div class="mt-5 grid grid-cols-2 gap-3">
-                                <div class="bg-white p-4 shadow-sm">
-                                    <div class="flex items-center gap-3">
-                                        <span class="grid h-10 w-10 place-items-center rounded-full bg-amber-100 text-xl">📚</span>
-                                        <div>
-                                            <p class="text-sm font-black text-slate-950">Yasmine</p>
-                                            <p class="text-xs font-bold text-slate-500">85 points</p>
-                                        </div>
-                                    </div>
-                                    <div class="mt-4 h-2 bg-slate-100">
-                                        <div class="h-2 w-3/4 bg-teal-600"></div>
-                                    </div>
-                                </div>
-
-                                <div class="bg-white p-4 shadow-sm">
-                                    <div class="flex items-center gap-3">
-                                        <span class="grid h-10 w-10 place-items-center rounded-full bg-rose-100 text-xl">⚽</span>
-                                        <div>
-                                            <p class="text-sm font-black text-slate-950">Amine</p>
-                                            <p class="text-xs font-bold text-slate-500">42 points</p>
-                                        </div>
-                                    </div>
-                                    <div class="mt-4 h-2 bg-slate-100">
-                                        <div class="h-2 w-1/2 bg-rose-500"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="mt-3 space-y-2">
-                                <div class="flex items-center justify-between bg-white px-4 py-3 shadow-sm">
-                                    <div class="flex items-center gap-3">
-                                        <span class="text-lg">🎒</span>
-                                        <span class="text-sm font-black text-slate-800">Preparer le cartable</span>
-                                    </div>
-                                    <span class="text-sm font-black text-teal-700">+5</span>
-                                </div>
-                                <div class="flex items-center justify-between bg-white px-4 py-3 shadow-sm">
-                                    <div class="flex items-center gap-3">
-                                        <span class="text-lg">🧹</span>
-                                        <span class="text-sm font-black text-slate-800">Ranger la chambre</span>
-                                    </div>
-                                    <span class="text-sm font-black text-teal-700">+10</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="absolute -bottom-6 -left-4 border border-slate-200 bg-white px-4 py-3 shadow-sm">
-                        <p class="text-xs font-black uppercase tracking-[0.18em] text-rose-600">Enfant</p>
-                        <p dir="rtl" class="mt-1 text-sm font-black text-slate-950">أريد مكافأة الشاشة</p>
-                    </div>
-                </div>
-            </div>
-        </x-container>
+            <p class="pointly-hero-trust">{{ __('pointly.marketing.hero.trust') }}</p>
+        </div>
     </section>
 
-    <section id="how-it-works" class="border-y border-slate-200 bg-white py-16 sm:py-24">
-        <x-container>
-            <div class="max-w-2xl">
-                <p class="text-sm font-black uppercase tracking-[0.22em] text-teal-700">Flux simple</p>
-                <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-5xl">Une routine familiale, pas un tableau complique.</h2>
-            </div>
-
-            <div class="mt-10 grid gap-4 md:grid-cols-3">
-                @foreach([
-                    ['01', 'Configurez la famille', 'Ajoutez les enfants, les avatars et les taches adaptees a leur age.'],
-                    ['02', 'Validez les efforts', 'Un parent choisit un enfant, valide une tache et les points montent tout de suite.'],
-                    ['03', 'Recompensez clairement', 'Les enfants voient leurs objectifs et reclament une recompense quand ils ont assez de points.'],
-                ] as [$step, $title, $copy])
-                    <div class="border border-slate-200 bg-[#fbfaf6] p-6">
-                        <div class="text-sm font-black text-rose-600">{{ $step }}</div>
-                        <h3 class="mt-5 text-xl font-black text-slate-950">{{ $title }}</h3>
-                        <p class="mt-3 text-sm leading-6 text-slate-600">{{ $copy }}</p>
-                    </div>
-                @endforeach
-            </div>
-        </x-container>
-    </section>
-
-    <section id="features" class="bg-[#f4f7f6] py-16 sm:py-24">
-        <x-container>
-            <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+    {{-- How it works --}}
+    <section id="how-it-works" x-data="{
+        slide: 0,
+        total: {{ count($demoSlides) }},
+        init() {
+            setInterval(() => { this.slide = (this.slide + 1) % this.total; }, 5000);
+        }
+    }" class="bg-[#faf8f5]">
+        {{-- Desktop --}}
+        <div class="pointly-demo-desktop">
+            <div class="mx-auto grid max-w-6xl items-center gap-16 px-10 py-20 lg:grid-cols-2">
                 <div>
-                    <p class="text-sm font-black uppercase tracking-[0.22em] text-rose-700">Fonctionnalites</p>
-                    <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-5xl">Concu pour les parents presses et les enfants curieux.</h2>
-                    <p class="mt-5 text-base leading-7 text-slate-600">
-                        Le design utilise Wave pour l'auth, les profils, les roles, le billing et l'admin, avec une experience produit differente de Pointly.family.
-                    </p>
+                    <div class="relative mb-4 h-[7.5rem]">
+                        @foreach($demoSlides as $i => $slide)
+                            <h2
+                                class="font-display absolute inset-x-0 top-0 text-[clamp(1.875rem,4.5vw,3.25rem)] font-bold leading-tight tracking-tight text-[#2a2622]"
+                                x-show="slide === {{ $i }}"
+                                x-transition:enter="transition ease-out duration-400"
+                                x-transition:enter-start="opacity-0"
+                                x-transition:enter-end="opacity-100"
+                            >{{ $slide['headline'] }}</h2>
+                        @endforeach
+                    </div>
+                    <div class="relative mb-7 h-[6.25rem]">
+                        @foreach($demoSlides as $i => $slide)
+                            <p
+                                class="absolute inset-x-0 top-0 max-w-sm text-lg leading-relaxed text-[#6b6158]"
+                                x-show="slide === {{ $i }}"
+                                x-transition:enter="transition ease-out duration-450"
+                                x-transition:enter-start="opacity-0 translate-y-2"
+                                x-transition:enter-end="opacity-100 translate-y-0"
+                            >{{ $slide['body'] }}</p>
+                        @endforeach
+                    </div>
+                    <div class="flex gap-2">
+                        @foreach($demoSlides as $i => $slide)
+                            <button
+                                type="button"
+                                @click="slide = {{ $i }}"
+                                class="h-2 rounded-full transition-all duration-300"
+                                :class="slide === {{ $i }} ? 'w-6 bg-[#2a2622]' : 'w-2 bg-[#d4ccbb]'"
+                                aria-label="Slide {{ $i + 1 }}"
+                            ></button>
+                        @endforeach
+                    </div>
                 </div>
 
-                <div class="grid gap-4 sm:grid-cols-2">
-                    @foreach([
-                        ['🎯', 'Taches avec points', 'Chaque tache a un emoji, une valeur et des enfants assignes.'],
-                        ['🏆', 'Recompenses', 'Les enfants transforment les points en recompenses definies par les parents.'],
-                        ['🔥', 'Series et bonus', 'Streaks, doublage du jour et bonus pour garder la motivation.'],
-                        ['🔗', 'Lien enfant', 'Un lien prive suffit. Pas d email enfant, pas de mot de passe enfant.'],
-                        ['📊', 'Insights', 'Vue hebdomadaire par enfant, points gagnes et taches les plus faites.'],
-                        ['🌍', 'Bilingue', 'Francais et arabe, avec RTL complet pour l interface arabe.'],
-                    ] as [$icon, $title, $copy])
-                        <div class="border border-slate-200 bg-white p-5 shadow-sm">
-                            <div class="text-2xl">{{ $icon }}</div>
-                            <h3 class="mt-4 text-lg font-black text-slate-950">{{ $title }}</h3>
-                            <p class="mt-2 text-sm leading-6 text-slate-600">{{ $copy }}</p>
+                <div class="flex justify-center">
+                    <div class="pointly-phone w-[300px]">
+                        <div class="pointly-phone-screen">
+                            @foreach($demoSlides as $i => $slide)
+                                <div x-show="slide === {{ $i }}" class="h-full" x-transition.opacity.duration.450ms>
+                                    @include('theme::components.marketing.screens.' . $slide['screen'])
+                                </div>
+                            @endforeach
                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- Mobile --}}
+        <div class="pointly-demo-mobile px-5 py-12">
+            <div class="mx-auto flex max-w-sm flex-col items-center gap-7">
+                <div class="pointly-phone w-[min(82vw,300px)]">
+                    <div class="pointly-phone-screen">
+                        @foreach($demoSlides as $i => $slide)
+                            <div x-show="slide === {{ $i }}" class="h-full" x-transition.opacity.duration.450ms>
+                                @include('theme::components.marketing.screens.' . $slide['screen'])
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                <div class="relative h-11 w-full text-center">
+                    @foreach($demoSlides as $i => $slide)
+                        <h2
+                            class="font-display absolute inset-x-0 top-0 text-xl font-bold leading-snug text-[#2a2622]"
+                            x-show="slide === {{ $i }}"
+                            x-transition
+                        >{{ $slide['headline'] }}</h2>
+                    @endforeach
+                </div>
+
+                <div class="flex gap-1.5">
+                    @foreach($demoSlides as $i => $slide)
+                        <button
+                            type="button"
+                            @click="slide = {{ $i }}"
+                            class="h-[7px] rounded-full transition-all duration-300"
+                            :class="slide === {{ $i }} ? 'w-5 bg-[#2a2622]' : 'w-[7px] bg-[#d4ccbb]'"
+                        ></button>
                     @endforeach
                 </div>
             </div>
-        </x-container>
+        </div>
     </section>
 
-    <section id="local" class="border-y border-slate-200 bg-white py-16 sm:py-24">
-        <x-container>
-            <div class="grid gap-8 lg:grid-cols-2">
-                <div class="border border-slate-200 bg-[#fbfaf6] p-6">
-                    <p class="text-sm font-black uppercase tracking-[0.22em] text-teal-700">Version francaise</p>
-                    <h2 class="mt-3 text-3xl font-black text-slate-950">Des mots simples pour la maison.</h2>
-                    <div class="mt-6 space-y-3">
-                        <div class="flex justify-between bg-white px-4 py-3"><span class="font-bold">Valider une tache</span><span class="text-teal-700 font-black">+10 pts</span></div>
-                        <div class="flex justify-between bg-white px-4 py-3"><span class="font-bold">Ranger la chambre</span><span class="text-slate-500">Tous les jours</span></div>
-                        <div class="flex justify-between bg-white px-4 py-3"><span class="font-bold">30 minutes d'ecran</span><span class="text-rose-600 font-black">80 pts</span></div>
-                    </div>
-                </div>
-
-                <div dir="rtl" class="border border-slate-200 bg-slate-950 p-6 text-white">
-                    <p class="text-sm font-black uppercase tracking-[0.22em] text-amber-200">النسخة العربية</p>
-                    <h2 class="mt-3 text-3xl font-black">واجهة واضحة من اليمين إلى اليسار.</h2>
-                    <div class="mt-6 space-y-3">
-                        <div class="flex justify-between bg-white/10 px-4 py-3"><span class="font-bold">تسجيل مهمة</span><span class="font-black text-teal-200">+10 نقاط</span></div>
-                        <div class="flex justify-between bg-white/10 px-4 py-3"><span class="font-bold">ترتيب الغرفة</span><span class="text-slate-300">كل يوم</span></div>
-                        <div class="flex justify-between bg-white/10 px-4 py-3"><span class="font-bold">30 دقيقة شاشة</span><span class="font-black text-rose-200">80 نقطة</span></div>
-                    </div>
-                </div>
+    {{-- Value blocks --}}
+    <section class="bg-white py-[clamp(2.75rem,8vw,5rem)]">
+        <div class="mx-auto max-w-6xl px-5 md:px-10">
+            <div class="mb-8 text-center">
+                <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-[#9a8e7b]">{{ __('pointly.marketing.value.kicker') }}</p>
+                <h2 class="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-tight text-[#2a2622]">
+                    {{ __('pointly.marketing.value.title') }}
+                </h2>
             </div>
-        </x-container>
+            <div class="grid gap-4 md:grid-cols-2">
+                @foreach($valueBlocks as $block)
+                    <article class="rounded-3xl border border-[#e8dfc8] bg-[#faf8f5] p-6">
+                        <h3 class="font-display text-2xl font-bold text-[#2a2622]">{{ $block['title'] }}</h3>
+                        <p class="mt-2 text-[0.9375rem] font-medium leading-relaxed text-[#6b6158]">{{ $block['copy'] }}</p>
+                        <ul class="mt-5 space-y-2">
+                            @foreach($block['points'] as $point)
+                                <li class="flex items-start gap-2 text-sm font-semibold text-[#6b6158]">
+                                    <span class="mt-0.5 text-[#d4882a]">●</span>
+                                    <span>{{ $point }}</span>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </article>
+                @endforeach
+            </div>
+        </div>
     </section>
 
-    <section id="pricing" class="bg-[#fbfaf6] py-16 sm:py-24">
-        <x-container>
-            <div class="mx-auto max-w-2xl text-center">
-                <p class="text-sm font-black uppercase tracking-[0.22em] text-teal-700">Prix Tunisie</p>
-                <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-5xl">Commencez gratuit. Passez Pro quand la famille grandit.</h2>
+    {{-- Onboarding journey --}}
+    <section class="bg-[#faf8f5] py-[clamp(3rem,8vw,5rem)]">
+        <div class="mx-auto max-w-6xl px-5 md:px-10">
+            <div class="mb-9 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#9a8e7b]">{{ __('pointly.marketing.onboarding.kicker') }}</p>
+                    <h2 class="font-display mt-1 text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-tight text-[#2a2622]">
+                        {{ __('pointly.marketing.onboarding.title') }}
+                    </h2>
+                </div>
+                <p class="max-w-md text-sm font-semibold text-[#6b6158]">
+                    {{ __('pointly.marketing.onboarding.subtitle') }}
+                </p>
             </div>
 
-            <div class="mx-auto mt-10 grid max-w-4xl gap-4 md:grid-cols-2">
-                <div class="border border-slate-200 bg-white p-6 shadow-sm">
-                    <h3 class="text-2xl font-black text-slate-950">Gratuit</h3>
-                    <p class="mt-2 text-sm font-semibold text-slate-500">Pour tester a la maison.</p>
-                    <p class="mt-6 text-4xl font-black text-slate-950">0 TND</p>
-                    <ul class="mt-6 space-y-3 text-sm font-semibold text-slate-600">
-                        <li>2 enfants</li>
-                        <li>5 taches actives</li>
-                        <li>3 recompenses actives</li>
-                        <li>Liens enfant inclus</li>
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                @foreach($onboardingSteps as $step)
+                    <article class="rounded-3xl border border-[#e8dfc8] bg-white p-5">
+                        <div class="mb-4 text-2xl">{{ $step['emoji'] }}</div>
+                        <h3 class="font-display text-xl font-bold text-[#2a2622]">{{ $step['title'] }}</h3>
+                        <p class="mt-2 text-sm font-medium leading-relaxed text-[#6b6158]">{{ $step['copy'] }}</p>
+                    </article>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- Testimonials --}}
+    <section class="overflow-hidden bg-white py-[clamp(2.5rem,7vw,4.5rem)]">
+        <div class="mx-auto max-w-4xl">
+            <h2 class="font-display mb-6 px-5 text-center text-[clamp(1.625rem,3.5vw,2.5rem)] font-bold tracking-tight text-[#2a2622] md:px-10">
+                {{ __('pointly.marketing.testimonials.title') }}
+            </h2>
+            <div class="pointly-testimonials-row">
+                @foreach($testimonials as $t)
+                    <div class="pointly-testimonial-card">
+                        <p class="mb-4 text-[0.9375rem] font-medium leading-relaxed text-[#2a2622]">"{{ $t['text'] }}"</p>
+                        <div class="text-[0.8125rem] font-bold text-[#2a2622]">{{ $t['name'] }}</div>
+                        <div class="mt-0.5 text-xs font-semibold text-[#9a8e7b]">{{ $t['role'] }}</div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- Pricing --}}
+    <section id="pricing" class="overflow-hidden bg-[#faf8f5] py-[clamp(3.75rem,10vw,6.25rem)]">
+        <div class="mx-auto max-w-3xl px-5 md:px-10">
+            <h2 class="font-display mb-9 text-center text-[clamp(1.75rem,4vw,2.625rem)] font-bold leading-tight tracking-tight text-[#2a2622]">
+                {{ __('pointly.marketing.pricing.title') }}
+            </h2>
+
+            <div class="mb-5 flex flex-wrap items-center gap-4 rounded-[18px] border border-[#e8dfc8] bg-white p-5 md:p-6">
+                <span class="text-[1.75rem] leading-none">🎁</span>
+                <div>
+                    <p class="text-[0.9375rem] font-bold text-[#2a2622]">{{ __('pointly.marketing.pricing.referral_title') }}</p>
+                    <p class="mt-1 text-xs font-semibold text-[#9a8e7b]">{{ __('pointly.marketing.pricing.referral_subtitle') }}</p>
+                </div>
+            </div>
+
+            <div class="grid gap-4 md:grid-cols-2">
+                <div class="pointly-pricing-card">
+                    <h3 class="font-display text-2xl font-bold text-[#2a2622]">{{ __('pointly.marketing.pricing.free_title') }}</h3>
+                    <p class="mt-1 text-sm font-semibold text-[#9a8e7b]">{{ __('pointly.marketing.pricing.free_subtitle') }}</p>
+                    <ul class="mt-6 space-y-3">
+                        <li class="pointly-pricing-feature"><span class="check">✓</span> 2 enfants, 5 taches, 3 recompenses</li>
+                        <li class="pointly-pricing-feature"><span class="check">✓</span> Series et Doubler surprise quotidien</li>
+                        <li class="pointly-pricing-feature"><span class="check">✓</span> Liens enfant, sans app requise</li>
                     </ul>
                 </div>
 
-                <div class="border border-slate-950 bg-slate-950 p-6 text-white shadow-sm">
-                    <h3 class="text-2xl font-black">Pro Famille</h3>
-                    <p class="mt-2 text-sm font-semibold text-slate-300">Pour les familles qui utilisent l app chaque semaine.</p>
-                    <p class="mt-6 text-4xl font-black">TND <span class="text-teal-200">a definir</span></p>
-                    <ul class="mt-6 space-y-3 text-sm font-semibold text-slate-200">
-                        <li>Enfants, taches et recompenses illimites</li>
-                        <li>Filtrage des taches par enfant</li>
-                        <li>Doubler epingle par les parents</li>
-                        <li>Insights avances et billing Wave</li>
+                <div class="pointly-pricing-card pointly-pricing-card--pro">
+                    <h3 class="font-display text-2xl font-bold text-[#2a2622]">{{ __('pointly.marketing.pricing.pro_title') }}</h3>
+                    <p class="mt-1 text-sm font-semibold text-[#9a8e7b]">{{ __('pointly.marketing.pricing.pro_subtitle') }}</p>
+                    <p class="font-display mt-5 text-4xl font-bold text-[#f5a623]">TND <span class="text-lg text-[#6b6158]">a definir</span></p>
+                    <ul class="mt-6 space-y-3">
+                        <li class="pointly-pricing-feature"><span class="check">✓</span> Tout du plan Gratuit</li>
+                        <li class="pointly-pricing-feature"><span class="check">✓</span> Enfants, taches et recompenses illimites</li>
+                        <li class="pointly-pricing-feature"><span class="check">✓</span> Emoji personnalise par enfant</li>
+                        <li class="pointly-pricing-feature"><span class="check">✓</span> Filtrage des taches par enfant</li>
+                        <li class="pointly-pricing-feature"><span class="check">✓</span> Choisir le Doubler : epinglez la tache 2× du jour</li>
                     </ul>
                 </div>
             </div>
-        </x-container>
+
+            <p class="mt-6 text-center text-xs font-semibold text-[#9a8e7b]">
+                {{ __('pointly.marketing.pricing.trust') }}
+            </p>
+        </div>
+    </section>
+
+    {{-- CTA --}}
+    <section class="bg-white py-[clamp(3rem,8vw,5rem)]">
+        <div class="mx-auto max-w-xl px-5 text-center md:px-10">
+            <h2 class="font-display text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-tight text-[#2a2622]">
+                {{ __('pointly.marketing.cta.title') }}
+            </h2>
+            <p class="mt-4 text-[0.9375rem] font-medium leading-relaxed text-[#6b6158]">
+                {{ __('pointly.marketing.cta.subtitle') }}
+            </p>
+            <a href="{{ route('register') }}" wire:navigate class="pointly-cta-btn mt-7">{{ __('pointly.marketing.hero.cta') }}</a>
+            <p class="mt-4 text-xs font-semibold text-[#9a8e7b]">{{ __('pointly.marketing.cta.trust') }}</p>
+        </div>
+    </section>
+
+    {{-- FAQ --}}
+    <section id="faq" class="bg-[#f4eee0] py-[clamp(3rem,8vw,5rem)]">
+        <div class="mx-auto max-w-2xl px-5 md:px-10">
+            <h2 class="font-display mb-8 text-center text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-tight text-[#2a2622]">
+                {{ __('pointly.marketing.faq.title') }}
+            </h2>
+            <div>
+                @foreach($faqs as $faq)
+                    <details class="pointly-faq-item">
+                        <summary>{{ $faq['q'] }}</summary>
+                        <p class="pointly-faq-answer">{{ $faq['a'] }}</p>
+                    </details>
+                @endforeach
+            </div>
+        </div>
     </section>
 </x-layouts.marketing>

@@ -1,51 +1,22 @@
-<footer class="border-t border-slate-200 bg-slate-950 text-white">
-    <x-container>
-        <div class="grid gap-10 py-12 md:grid-cols-[1.3fr_2fr]">
-            <div>
-                <x-logo class="text-white" />
-                <p class="mt-5 max-w-sm text-sm leading-6 text-slate-300">
-                    Une application familiale pour transformer les taches quotidiennes en points, habitudes et recompenses. Construite sur Wave, adaptee aux familles en Tunisie.
-                </p>
-                <div class="mt-6 inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-bold text-teal-100">
-                    Francais + العربية
-                </div>
+<footer class="border-t border-[#ece3d2] bg-[#faf8f5]">
+    <div class="mx-auto max-w-7xl px-5 py-12 md:px-10">
+        <div class="flex flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
+            <div class="flex items-center gap-2.5">
+                <img src="/img/batal-logo.png" alt="Batal" width="28" height="28" class="h-7 w-7 rounded-lg object-cover" draggable="false" />
+                <span class="font-display text-lg font-bold text-[#2a2622]">Batal</span>
             </div>
 
-            <div class="grid gap-8 sm:grid-cols-3">
-                <div>
-                    <h3 class="text-sm font-black uppercase tracking-[0.18em] text-teal-200">Produit</h3>
-                    <ul class="mt-4 space-y-3 text-sm text-slate-300">
-                        <li><a href="{{ route('home') }}#how-it-works" class="hover:text-white">Comment ca marche</a></li>
-                        <li><a href="{{ route('home') }}#features" class="hover:text-white">Fonctionnalites</a></li>
-                        <li><a href="{{ route('home') }}#pricing" class="hover:text-white">Prix</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-sm font-black uppercase tracking-[0.18em] text-rose-200">App</h3>
-                    <ul class="mt-4 space-y-3 text-sm text-slate-300">
-                        @guest
-                            <li><a href="{{ route('login') }}" wire:navigate class="hover:text-white">Connexion</a></li>
-                            <li><a href="{{ route('register') }}" wire:navigate class="hover:text-white">Creer un compte</a></li>
-                        @else
-                            <li><a href="{{ route('dashboard') }}" wire:navigate class="hover:text-white">Tableau de bord</a></li>
-                        @endguest
-                        <li><a href="{{ route('blog') }}" wire:navigate class="hover:text-white">Blog</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-sm font-black uppercase tracking-[0.18em] text-amber-200">Legal</h3>
-                    <ul class="mt-4 space-y-3 text-sm text-slate-300">
-                        <li><a href="/privacy" class="hover:text-white">Confidentialite</a></li>
-                        <li><a href="/terms" class="hover:text-white">Conditions</a></li>
-                        <li><a href="mailto:hello@pointly.tn" class="hover:text-white">Contact</a></li>
-                    </ul>
-                </div>
-            </div>
+            <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-[#6b6158]">
+                <a href="{{ route('home') }}#how-it-works" class="hover:text-[#2a2622]">{{ __('pointly.marketing.nav.how_it_works') }}</a>
+                <a href="{{ route('home') }}#pricing" class="hover:text-[#2a2622]">{{ __('pointly.marketing.nav.pricing') }}</a>
+                <a href="{{ route('home') }}#faq" class="hover:text-[#2a2622]">FAQ</a>
+                <a href="/privacy" class="hover:text-[#2a2622]">{{ __('pointly.marketing.footer.privacy') }}</a>
+                <a href="/terms" class="hover:text-[#2a2622]">{{ __('pointly.marketing.footer.terms') }}</a>
+            </nav>
         </div>
 
-        <div class="flex flex-col gap-3 border-t border-white/10 py-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-            <p>&copy; {{ date('Y') }} Pointly Famille. Tous droits reserves.</p>
-            <p>Base Wave + design original pour la version Tunisie.</p>
-        </div>
-    </x-container>
+        <p class="mt-8 text-center text-xs font-semibold text-[#9a8e7b] md:text-left">
+            &copy; {{ date('Y') }} Batal. {{ __('pointly.marketing.footer.rights') }}
+        </p>
+    </div>
 </footer>

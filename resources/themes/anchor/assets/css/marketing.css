@@ -1,0 +1,329 @@
+/* Pointly marketing design system — matches pointly.family */
+
+@theme {
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+
+  --color-pointly-page: #faf8f5;
+  --color-pointly-page-warm: #fbf5ea;
+  --color-pointly-card: #ffffff;
+  --color-pointly-card-warm: #fff8ee;
+  --color-pointly-card-bonus: #fff8ec;
+  --color-pointly-faq-bg: #f4eee0;
+  --color-pointly-accent: #f5a623;
+  --color-pointly-accent-dark: #d4882a;
+  --color-pointly-accent-deep: #c77f10;
+  --color-pointly-accent-bg: rgba(245, 166, 35, 0.12);
+  --color-pointly-border: #ece3d2;
+  --color-pointly-border-light: #e8dfc8;
+  --color-pointly-border-faint: #f0e8d8;
+  --color-pointly-separator: #f5efe3;
+  --color-pointly-fg: #2a2622;
+  --color-pointly-muted: #6b6158;
+  --color-pointly-faint: #9a8e7b;
+  --color-pointly-toast-icon: #ffe9d4;
+  --color-pointly-dot-inactive: #d4ccbb;
+  --color-pointly-chevron: #c4baa8;
+}
+
+[data-marketing-layout] {
+  font-family: var(--font-body);
+  color: var(--color-pointly-fg);
+  background-color: var(--color-pointly-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-marketing-layout] .font-display {
+  font-family: var(--font-display);
+}
+
+/* Nav */
+.pointly-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--color-pointly-page) 85%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.pointly-nav-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-pointly-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.pointly-nav-link:hover {
+  color: var(--color-pointly-fg);
+}
+
+.pointly-signin-btn {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-pointly-fg);
+  color: #fff;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.pointly-signin-btn:hover {
+  opacity: 0.9;
+}
+
+/* Hero */
+.pointly-hero-section {
+  padding: clamp(20px, 4vw, 48px) clamp(20px, 5vw, 40px) clamp(40px, 6vw, 64px);
+  text-align: center;
+}
+
+.pointly-hero-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border-radius: 999px;
+  padding: 10px 18px 10px 12px;
+  box-shadow: 0 4px 14px rgba(42, 38, 34, 0.08);
+  border: 1px solid var(--color-pointly-border-faint);
+  margin-bottom: clamp(20px, 4vw, 32px);
+}
+
+.pointly-hero-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  color: var(--color-pointly-fg);
+  letter-spacing: -0.035em;
+  margin: 0 0 20px;
+}
+
+.pointly-hero-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -20px;
+}
+
+.pointly-hero-underline svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+.pointly-hero-sub {
+  font-size: clamp(0.9375rem, 2.5vw, 1.125rem);
+  color: var(--color-pointly-muted);
+  max-width: 30rem;
+  margin: 24px auto 28px;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.pointly-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-pointly-accent);
+  color: var(--color-pointly-fg);
+  padding: clamp(14px, 2.5vw, 18px) clamp(24px, 4vw, 36px);
+  border-radius: 16px;
+  font-size: clamp(0.9375rem, 2.5vw, 1.0625rem);
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 5px 0 var(--color-pointly-accent-deep);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.pointly-cta-btn:hover {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 var(--color-pointly-accent-deep);
+}
+
+.pointly-cta-btn:active {
+  transform: translateY(5px);
+  box-shadow: none;
+}
+
+.pointly-hero-trust {
+  font-size: 0.8125rem;
+  color: var(--color-pointly-faint);
+  font-weight: 600;
+  margin-top: 16px;
+}
+
+/* Phone frame */
+.pointly-phone {
+  background: #1a1a1a;
+  border-radius: 40px;
+  padding: 10px;
+  box-shadow: 0 24px 60px rgba(42, 38, 34, 0.18);
+}
+
+.pointly-phone-screen {
+  background: var(--color-pointly-page-warm);
+  border-radius: 32px;
+  overflow: hidden;
+  aspect-ratio: 9 / 19.5;
+}
+
+/* Demo section */
+.pointly-demo-desktop {
+  display: none;
+}
+
+.pointly-demo-mobile {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .pointly-nav-link-hide-mobile {
+    display: inline;
+  }
+
+  .pointly-demo-desktop {
+    display: block;
+  }
+
+  .pointly-demo-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .pointly-nav-link-hide-mobile {
+    display: none;
+  }
+}
+
+/* Testimonials */
+.pointly-testimonials-row {
+  display: grid;
+  gap: 16px;
+  padding: 0 clamp(20px, 5vw, 40px);
+}
+
+@media (min-width: 768px) {
+  .pointly-testimonials-row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+.pointly-testimonial-card {
+  background: var(--color-pointly-page);
+  border: 1px solid var(--color-pointly-border-light);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 28px);
+}
+
+/* Pricing */
+.pointly-pricing-card {
+  background: #fff;
+  border: 1px solid var(--color-pointly-border-light);
+  border-radius: 20px;
+  padding: clamp(24px, 4vw, 32px);
+}
+
+.pointly-pricing-card--pro {
+  border: 2px solid var(--color-pointly-accent);
+  background: var(--color-pointly-card-warm);
+}
+
+.pointly-pricing-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-pointly-muted);
+}
+
+.pointly-pricing-feature span.check {
+  color: var(--color-pointly-accent-dark);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* FAQ */
+.pointly-faq-item {
+  border-bottom: 1px solid var(--color-pointly-border);
+}
+
+.pointly-faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  font-weight: 600;
+  color: var(--color-pointly-fg);
+}
+
+.pointly-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.pointly-faq-item summary::after {
+  content: "+";
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-pointly-faint);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.pointly-faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.pointly-faq-answer {
+  padding: 0 0 20px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-pointly-muted);
+  font-weight: 500;
+}
+
+/* Mobile menu */
+.pointly-mobile-menu {
+  border-top: 1px solid var(--color-pointly-border);
+  padding: 12px 0;
+}
+
+.pointly-mobile-menu a {
+  display: block;
+  padding: 12px 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-pointly-muted);
+  text-decoration: none;
+}
+
+.pointly-mobile-menu a:hover {
+  color: var(--color-pointly-fg);
+}
+
+@keyframes pointly-scroll-chevron {
+  0%, 100% { transform: rotate(45deg) translateY(0); }
+  50% { transform: rotate(45deg) translateY(4px); }
+}
+
+.pointly-scroll-chevron {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--color-pointly-chevron);
+  border-bottom: 2px solid var(--color-pointly-chevron);
+  transform: rotate(45deg);
+  animation: pointly-scroll-chevron 1.8s ease-in-out infinite;
+}

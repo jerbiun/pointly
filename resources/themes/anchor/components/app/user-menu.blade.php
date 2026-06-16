@@ -26,6 +26,15 @@
                 <x-app.light-dark-toggle></x-app.light-dark-toggle>
             </div>
             <div class="w-full h-px my-2 bg-slate-100 dark:bg-zinc-700"></div>
+            <div class="px-4 py-2">
+                <p class="mb-2 text-xs font-bold uppercase tracking-widest text-zinc-400">{{ __('pointly.settings.language') }}</p>
+                <div class="flex items-center gap-3 text-sm font-semibold">
+                    <a href="{{ route('locale.switch', ['locale' => 'fr']) }}" class="{{ app()->getLocale() === 'fr' ? 'text-zinc-900 dark:text-white' : 'text-zinc-500 dark:text-zinc-400' }}">FR</a>
+                    <span class="text-zinc-300 dark:text-zinc-600">/</span>
+                    <a href="{{ route('locale.switch', ['locale' => 'ar']) }}" class="{{ app()->getLocale() === 'ar' ? 'text-zinc-900 dark:text-white' : 'text-zinc-500 dark:text-zinc-400' }}">AR</a>
+                </div>
+            </div>
+            <div class="w-full h-px my-2 bg-slate-100 dark:bg-zinc-700"></div>
             <div class="relative flex flex-col p-2 space-y-1">
                 <x-app.sidebar-link :hideUntilGroupHover="false" href="{{ route('notifications') }}" icon="phosphor-bell-duotone" active="false">Notifications</x-app.sidebar-link>
                 <x-app.sidebar-link :hideUntilGroupHover="false" href="{{ '/profile/' . auth()->user()->username }}" icon="phosphor-planet-duotone" active="false">Public Profile</x-app.sidebar-link>

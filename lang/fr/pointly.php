@@ -329,4 +329,132 @@ return [
             'rejected' => 'Rejeté',
         ],
     ],
+    'marketing' => [
+        'seo' => [
+            'title' => 'Batal - Taches, points et recompenses pour les familles',
+            'description' => 'Un systeme simple pour transformer les routines en habitudes: points, recompenses et progression familiale.',
+        ],
+        'nav' => [
+            'how_it_works' => 'Comment ca marche',
+            'pricing' => 'Prix',
+            'sign_in' => 'Connexion',
+        ],
+        'hero' => [
+            'toast' => 'Yasmine s\'est brosse les dents',
+            'title_line_1' => 'Moins de rappels.',
+            'title_line_2' => 'Plus d\'entraide.',
+            'subtitle' => 'Un systeme simple pour transformer les routines en habitudes: les enfants gagnent des points, vous validez en un geste, et la maison tourne mieux.',
+            'cta' => 'Commencer',
+            'trust' => 'Gratuit · Mobile-first · Sans carte bancaire',
+        ],
+        'demo' => [
+            'points_unit' => 'pts',
+            'slides' => [
+                'control' => [
+                    'title' => 'Votre centre de controle.',
+                    'body' => 'Voyez le solde de chaque enfant, l\'activite du jour et qui est en serie. Tout d\'un coup d\'oeil.',
+                ],
+                'taps' => [
+                    'title' => 'En 3 clics.',
+                    'body' => 'Choisissez un enfant, une tache, c\'est fait. Depuis n\'importe quel telephone.',
+                ],
+                'kid' => [
+                    'title' => 'Ils font le calcul.',
+                    'body' => 'Chaque enfant voit son solde et vers quoi il travaille. Ils verifient avant meme qu\'on leur rappelle.',
+                ],
+            ],
+            'parent' => [
+                'household' => 'Famille Ben Salem',
+                'greeting' => 'Bonjour',
+                'delta' => '↑20 vs hier',
+                'tasks_logged' => '8 taches validees',
+                'see_all' => 'Tout voir',
+            ],
+            'log' => [
+                'change' => 'changer',
+                'doubler_title' => 'Le Doubler est actif !',
+                'doubler_subtitle' => 'Une tache rapporte 2× points aujourd\'hui',
+                'pick_task' => 'Choisir une tache',
+            ],
+            'kid' => [
+                'streak' => 'Serie de 18 jours',
+                'claim' => 'Reclamer',
+                'remaining' => '250 pts · 79 restants',
+            ],
+        ],
+        'value' => [
+            'kicker' => 'Pourquoi ca marche',
+            'title' => 'Meme style doux, experience plus complete.',
+            'blocks' => [
+                'parents' => [
+                    'title' => 'Pour les parents',
+                    'copy' => 'Vous gardez le controle: validation rapide, suivi clair, et moins de discussions au quotidien.',
+                    'points' => [
+                        'Validation en 2 clics',
+                        'Vue famille en direct',
+                        'Historique des efforts',
+                    ],
+                ],
+                'kids' => [
+                    'title' => 'Pour les enfants',
+                    'copy' => 'Ils voient leurs progres, leurs points, et leurs objectifs. La motivation devient concrete.',
+                    'points' => [
+                        'Solde visible a tout moment',
+                        'Recompenses choisies en famille',
+                        'Series et bonus motivants',
+                    ],
+                ],
+            ],
+        ],
+        'onboarding' => [
+            'kicker' => 'Mise en place',
+            'title' => 'Demarrage en moins de 10 minutes.',
+            'subtitle' => 'L\'idee est de commencer petit, puis d\'ajuster les taches et recompenses selon votre rythme familial.',
+            'steps' => [
+                ['title' => 'Creez votre famille', 'copy' => 'Ajoutez les enfants et personnalisez les avatars.'],
+                ['title' => 'Ajoutez vos taches', 'copy' => 'Routines du matin, devoirs, rangement, etc.'],
+                ['title' => 'Lancez les recompenses', 'copy' => 'Definissez des objectifs clairs en points.'],
+                ['title' => 'Suivez la progression', 'copy' => 'Voyez les series et l\'evolution chaque semaine.'],
+            ],
+        ],
+        'testimonials' => [
+            'title' => 'Ce que les familles remarquent vite',
+            'items' => [
+                ['text' => 'Mon fils me rappelle maintenant de valider ses taches. Je ne pensais pas que c\'etait possible.', 'role' => 'Maman de deux · 6 et 9 ans'],
+                ['text' => 'On a essaye les tableaux d\'autocollants deux fois. Batal est le premier systeme qui a tenu.', 'role' => 'Papa de trois'],
+                ['text' => 'Le systeme de series est genial. Ma fille a pleure quand elle a failli perdre sa serie de 22 jours. Dans le bon sens.', 'role' => 'Maman · Tunis'],
+            ],
+        ],
+        'pricing' => [
+            'title' => 'Commencez gratuit, passez Pro quand votre famille grandit.',
+            'referral_title' => 'Parrainez un parent et recevez tous les deux 1 mois Pro gratuit',
+            'referral_subtitle' => 'Votre lien de parrainage est dans les Parametres apres inscription · jusqu\'a 12 mois gratuits',
+            'free_title' => 'Gratuit',
+            'free_subtitle' => 'Toujours gratuit, sans carte',
+            'pro_title' => 'Pro',
+            'pro_subtitle' => 'Pour les familles qui l\'utilisent chaque semaine',
+            'trust' => 'Essai simple · sans carte bancaire · annulez a tout moment',
+        ],
+        'cta' => [
+            'title' => 'Pret pour un samedi matin plus calme ?',
+            'subtitle' => 'Commencez gratuitement ce soir. Voyez la difference ce week-end.',
+            'trust' => 'Gratuit. Pas de spam. Les donnees des enfants restent privees.',
+        ],
+        'faq' => [
+            'title' => 'Questions, reponses.',
+            'items' => [
+                ['q' => 'Pour quel age est-ce fait ?', 'a' => 'Batal est concu pour les enfants de 3 a 12 ans. L\'interface reste simple pour les plus jeunes et motivante pour les plus grands.'],
+                ['q' => 'Est-ce que ca change vraiment le comportement ?', 'a' => 'La plupart des familles voient un changement des la premiere semaine. Les progres deviennent visibles et concrets.'],
+                ['q' => 'Qu\'est-ce qui est gratuit et payant ?', 'a' => 'Le plan gratuit couvre jusqu\'a 2 enfants, 5 taches et 3 recompenses. Pro leve les limites et ajoute des options avancees.'],
+                ['q' => 'Les enfants ont-ils besoin de leur propre telephone ?', 'a' => 'Non. Un seul appareil peut suffire. Chaque enfant a son lien personnel.'],
+                ['q' => 'Quelles donnees collectez-vous sur mes enfants ?', 'a' => 'Tres peu: prenom et emoji. Aucun email enfant, aucun compte enfant obligatoire.'],
+                ['q' => 'Puis-je annuler ?', 'a' => 'Oui, a tout moment depuis les parametres de facturation.'],
+            ],
+        ],
+        'footer' => [
+            'privacy' => 'Confidentialite',
+            'terms' => 'Conditions',
+            'rights' => 'Tous droits reserves.',
+        ],
+    ],
 ];
