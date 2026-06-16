@@ -27,4 +27,4 @@ Route::get('/lang/{locale}', function ($locale) {
         auth()->user()->update(['locale' => $locale]);
     }
     return redirect()->back();
-});
+})->name('locale.switch');
