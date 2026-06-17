@@ -10,9 +10,11 @@ use App\Models\Reward;
 use App\Models\TaskAssignment;
 use App\Notifications\UpgradeRequestNotification;
 use App\Services\BonusService;
+use App\Services\HouseholdService;
 use App\Services\InviteService;
 use App\Services\ReferralService;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
 use Livewire\Component;
 
@@ -48,6 +50,24 @@ class FamilySettings extends Component
 
     public string $inviteEmail = '';
 
+    public ?string $lastInviteLink = null;
+
+    public bool $showInviteForm = false;
+
+    public string $referralPageName = '';
+
+    public ?int $editingKidId = null;
+
+    public string $editKidName = '';
+
+    public string $editKidAgeGroup = '5-8';
+
+    public bool $showDeleteHousehold = false;
+
+    public string $deleteHouseholdName = '';
+
+    public bool $passwordResetSent = false;
+
     public array $taskKidAssignments = [];
 
     public function mount(): void
@@ -57,7 +77,14 @@ class FamilySettings extends Component
         $this->displayName = auth()->user()->householdMembership?->display_name ?? auth()->user()->name;
         $this->streakEnabled = $this->household->streak_enabled;
         $this->bonusEnabled = $this->household->bonus_chore_enabled;
-        $this->tab = request()->query('tab', 'household');
+        $this->referralPageName = $this->household->referral_page_name ?? '';
+
+        $tab = request()->query('tab', 'household');
+        $this->tab = match ($tab) {
+            'family', 'household', 'kids', 'invites' => 'household',
+            'earn' => 'referrals',
+            default => in_array($tab, ['tasks', 'rewards', 'referrals', 'billing'], true) ? $tab : 'household',
+        };
 
         foreach ($this->household->activeTasks as $task) {
             $this->taskKidAssignments[$task->id] = $task->assignments()->pluck('kid_id')->all();
@@ -120,6 +147,86 @@ class FamilySettings extends Component
     {
         $kid = Kid::where('household_id', $this->household->id)->findOrFail($id);
         $kid->regenerateToken();
+    }
+
+    public function startEditKid(int $id): void
+    {
+        $kid = Kid::where('household_id', $this->household->id)->findOrFail($id);
+        $this->editingKidId = $kid->id;
+        $this->editKidName = $kid->name;
+        $this->editKidAgeGroup = $kid->age_group ?? '5-8';
+    }
+
+    public function saveKid(): void
+    {
+        $this->validate([
+            'editKidName' => 'required|string|max:50',
+            'editKidAgeGroup' => 'nullable|string|max:20',
+        ]);
+
+        $kid = Kid::where('household_id', $this->household->id)->findOrFail($this->editingKidId);
+        $kid->update([
+            'name' => $this->editKidName,
+            'age_group' => $this->editKidAgeGroup ?: null,
+        ]);
+
+        $this->cancelEditKid();
+    }
+
+    public function cancelEditKid(): void
+    {
+        $this->editingKidId = null;
+        $this->editKidName = '';
+        $this->editKidAgeGroup = '5-8';
+    }
+
+    public function addQuickStartReward(int $index): void
+    {
+        $reward = config("pointly.quick_start_rewards.{$index}");
+
+        if (! $reward || ! $this->household->canAdd('rewards')) {
+            $this->addError('newRewardName', __('pointly.errors.limit_reached'));
+
+            return;
+        }
+
+        Reward::create([
+            'household_id' => $this->household->id,
+            'name' => $reward['name'],
+            'emoji' => $reward['emoji'],
+            'point_cost' => $reward['point_cost'],
+        ]);
+    }
+
+    public function saveReferralPageName(): void
+    {
+        $this->validate([
+            'referralPageName' => 'nullable|string|max:150',
+        ]);
+
+        $this->household->update([
+            'referral_page_name' => $this->referralPageName ?: null,
+        ]);
+    }
+
+    public function sendPasswordReset(): void
+    {
+        Password::sendResetLink(['email' => auth()->user()->email]);
+        $this->passwordResetSent = true;
+    }
+
+    public function deleteHousehold(HouseholdService $householdService): void
+    {
+        try {
+            $householdService->deleteHousehold($this->household, auth()->user(), $this->deleteHouseholdName);
+        } catch (ValidationException $e) {
+            $this->addError('deleteHouseholdName', collect($e->errors())->flatten()->first());
+
+            return;
+        }
+
+        auth()->logout();
+        $this->redirect(route('login'), navigate: true);
     }
 
     public function addTask(): void
@@ -216,16 +323,25 @@ class FamilySettings extends Component
             ->update(['archived_at' => now()]);
     }
 
-    public function sendInvite(InviteService $inviteService): void
+    public function createInvite(InviteService $inviteService): void
     {
-        $this->validate(['inviteEmail' => 'required|email']);
+        $this->validate(['inviteEmail' => 'nullable|email']);
 
         try {
-            $inviteService->create($this->household, $this->inviteEmail, auth()->user());
+            $email = trim($this->inviteEmail) ?: null;
+            $invite = $inviteService->create($this->household, $email, auth()->user());
+            $this->lastInviteLink = $inviteService->inviteLink($invite);
             $this->reset('inviteEmail');
+            $this->showInviteForm = false;
         } catch (ValidationException $e) {
             $this->addError('inviteEmail', collect($e->errors())->flatten()->first());
         }
+    }
+
+    /** @deprecated Use createInvite() */
+    public function sendInvite(InviteService $inviteService): void
+    {
+        $this->createInvite($inviteService);
     }
 
     public function cancelInvite(int $id, InviteService $inviteService): void
@@ -272,9 +388,12 @@ class FamilySettings extends Component
             'members' => $this->household->members()->with('user')->get(),
             'isPro' => $this->household->isPro(),
             'isOwner' => $this->household->isOwner(auth()->user()),
+            'owner' => $this->household->owner,
             'pendingInvites' => $pendingInvites,
             'referralData' => $referralService->historyFor($this->household),
             'pinnedTask' => $bonusService->todaysPinnedTask($this->household),
+            'quickStartRewards' => config('pointly.quick_start_rewards', []),
+            'avgTasksPerReward' => $this->household->activeTasks()->avg('points') ?: 5,
         ]);
     }
 }

@@ -1,0 +1,419 @@
+[
+  {
+    "route": "/dashboard",
+    "text": "Skip to content\nPointly\n\nMy Family\n\nGOOD MORNING\n🐻\nfifo\n4\nPTS\n🦋\nlilo\n0\nPTS\n\nTODAY\n\nInsights →\n2\npts\nsame as yesterday\n\n1 task logged\n\nfifo: active 2 of 7 days this week\n🐻\nlilo: active 0 of 7 days this week\n🦋\n\nGETTING STARTED · 2/4\n\n×\n✓\nAdd your kids\n✓\nAdd tasks to log\nSet up reward goals →\nShare with another family →\n+ Log task",
+    "links": [
+      {
+        "text": "Skip to content",
+        "href": "#main-content"
+      },
+      {
+        "text": "Pointly",
+        "href": "/dashboard"
+      },
+      {
+        "text": "",
+        "href": "/settings"
+      },
+      {
+        "text": "🐻\nfifo\n4\nPTS",
+        "href": "/kid?id=d6bcd900-fda4-4f5f-813d-6fb84a0ed49a"
+      },
+      {
+        "text": "🦋\nlilo\n0\nPTS",
+        "href": "/kid?id=13e7703b-696a-4212-bc1e-a8111ace3e4f"
+      },
+      {
+        "text": "TODAY\n\nInsights →\n2\npts\nsame as yesterday\n\n1 task logged\n\nfifo: active 2 of 7 days this week\n🐻\nlilo: active 0 of 7 days this week\n🦋",
+        "href": "/insights"
+      },
+      {
+        "text": "Set up reward goals →",
+        "href": "/settings?tab=rewards"
+      },
+      {
+        "text": "Share with another family →",
+        "href": "/settings?tab=referrals"
+      },
+      {
+        "text": "+ Log task",
+        "href": "/log"
+      }
+    ],
+    "buttons": [
+      "×"
+    ],
+    "inputs": []
+  },
+  {
+    "route": "/log",
+    "text": "Skip to content\nPointly\n\nWho did a task?\n\n🐻\nfifo\n0 pts\n🦋\nlilo\n0 pts",
+    "links": [
+      {
+        "text": "Skip to content",
+        "href": "#main-content"
+      },
+      {
+        "text": "Pointly",
+        "href": "/dashboard"
+      }
+    ],
+    "buttons": [
+      "🐻\nfifo\n0 pts",
+      "🦋\nlilo\n0 pts"
+    ],
+    "inputs": []
+  },
+  {
+    "route": "/insights",
+    "text": "Skip to content\nPointly\n\nWho did a task?\n\n🐻\nfifo\n0 pts\n🦋\nlilo\n0 pts",
+    "links": [
+      {
+        "text": "Skip to content",
+        "href": "#main-content"
+      },
+      {
+        "text": "Pointly",
+        "href": "/dashboard"
+      }
+    ],
+    "buttons": [
+      "🐻\nfifo\n0 pts",
+      "🦋\nlilo\n0 pts"
+    ],
+    "inputs": []
+  },
+  {
+    "route": "/settings",
+    "text": "Skip to content\nPointly\n\nWho did a task?\n\n🐻\nfifo\n0 pts\n🦋\nlilo\n0 pts",
+    "links": [
+      {
+        "text": "Skip to content",
+        "href": "#main-content"
+      },
+      {
+        "text": "Pointly",
+        "href": "/dashboard"
+      }
+    ],
+    "buttons": [
+      "🐻\nfifo\n0 pts",
+      "🦋\nlilo\n0 pts"
+    ],
+    "inputs": []
+  },
+  {
+    "route": "/settings?tab=household",
+    "text": "Skip to content\nSettings\nPointly\n/\nSettings\nFamily\nTasks\nRewards\nBilling\nEarn\nParents\nMy Family\nOwner\nYour name\nSign out\n+ Invite another parent\nKids\n🐻\nfifoage 6\nRename\nRemove\n📲\nSet up fifo's phone\nShare →\n🦋\nliloage 4\nRename\nRemove\n📲\nSet up lilo's phone\nShare →\n+ Add a kid\nDanger Zone\n\nChange password\n\nWe'll send a reset link to khalil.jerbi@otospex.com.\n\nChange…\n\nDelete household\n\nPermanently deletes all kids, tasks, rewards, and history.\n\nDelete…",
+    "links": [
+      {
+        "text": "Skip to content",
+        "href": "#main-content"
+      },
+      {
+        "text": "Pointly",
+        "href": "/dashboard"
+      }
+    ],
+    "buttons": [
+      "Family",
+      "Tasks",
+      "Rewards",
+      "Billing",
+      "Earn",
+      "Edit household name",
+      "Sign out",
+      "+ Invite another parent",
+      "🐻",
+      "Rename",
+      "Remove",
+      "📲\nSet up fifo's phone\nShare →",
+      "🦋",
+      "Rename",
+      "Remove",
+      "📲\nSet up lilo's phone\nShare →",
+      "+ Add a kid",
+      "Change…",
+      "Delete…"
+    ],
+    "inputs": [
+      {
+        "type": "text",
+        "placeholder": "Your name",
+        "value": "",
+        "label": "Your name",
+        "name": ""
+      }
+    ]
+  },
+  {
+    "route": "/settings?tab=kids",
+    "text": "Skip to content\nSettings\nPointly\n/\nSettings\nFamily\nTasks\nRewards\nBilling\nEarn\nParents\nMy Family\nOwner\nYour name\nSign out\n⏳\n\nPending invite\n\nexpires 6/23/2026\n\nRevoke\n+ Invite another parent\nKids\n🐻\nfifoage 6\nRename\nRemove\n📲\nSet up fifo's phone\nShare →\n🦋\nliloage 4\nRename\nRemove\n📲\nSet up lilo's phone\nShare →\n+ Add a kid\nDanger Zone\n\nChange password\n\nWe'll send a reset link to khalil.jerbi@otospex.com.\n\nChange…\n\nDelete household\n\nPermanently deletes all kids, tasks, rewards, and history.\n\nDelete…",
+    "links": [
+      {
+        "text": "Skip to content",
+        "href": "#main-content"
+      },
+      {
+        "text": "Pointly",
+        "href": "/dashboard"
+      }
+    ],
+    "buttons": [
+      "Family",
+      "Tasks",
+      "Rewards",
+      "Billing",
+      "Earn",
+      "Edit household name",
+      "Sign out",
+      "Revoke",
+      "+ Invite another parent",
+      "🐻",
+      "Rename",
+      "Remove",
+      "📲\nSet up fifo's phone\nShare →",
+      "🦋",
+      "Rename",
+      "Remove",
+      "📲\nSet up lilo's phone\nShare →",
+      "+ Add a kid",
+      "Change…",
+      "Delete…"
+    ],
+    "inputs": [
+      {
+        "type": "text",
+        "placeholder": "Your name",
+        "value": "",
+        "label": "Your name",
+        "name": ""
+      }
+    ]
+  },
+  {
+    "route": "/settings?tab=tasks",
+    "text": "Skip to content\nSettings\nPointly\n/\nSettings\nFamily\nTasks\nRewards\nBilling\nEarn\nParents\nMy Family\nOwner\nYour name\nSign out\n⏳\n\nPending invite\n\nexpires 6/23/2026\n\nRevoke\n+ Invite another parent\nKids\n🐻\nfifoage 6\nRename\nRemove\n📲\nSet up fifo's phone\nShare →\n🦋\nliloage 4\nRename\nRemove\n📲\nSet up lilo's phone\nShare →\n+ Add a kid\nDanger Zone\n\nChange password\n\nWe'll send a reset link to khalil.jerbi@otospex.com.\n\nChange…\n\nDelete household\n\nPermanently deletes all kids, tasks, rewards, and history.\n\nDelete…",
+    "links": [
+      {
+        "text": "Skip to content",
+        "href": "#main-content"
+      },
+      {
+        "text": "Pointly",
+        "href": "/dashboard"
+      }
+    ],
+    "buttons": [
+      "Family",
+      "Tasks",
+      "Rewards",
+      "Billing",
+      "Earn",
+      "Edit household name",
+      "Sign out",
+      "Revoke",
+      "+ Invite another parent",
+      "🐻",
+      "Rename",
+      "Remove",
+      "📲\nSet up fifo's phone\nShare →",
+      "🦋",
+      "Rename",
+      "Remove",
+      "📲\nSet up lilo's phone\nShare →",
+      "+ Add a kid",
+      "Change…",
+      "Delete…"
+    ],
+    "inputs": [
+      {
+        "type": "text",
+        "placeholder": "Your name",
+        "value": "",
+        "label": "Your name",
+        "name": ""
+      }
+    ]
+  },
+  {
+    "route": "/settings?tab=rewards",
+    "text": "Skip to content\nSettings\nPointly\n/\nSettings\nFamily\nTasks\nRewards\nBilling\nEarn\nParents\nMy Family\nOwner\nYour name\nSign out\n⏳\n\nPending invite\n\nexpires 6/23/2026\n\nRevoke\n+ Invite another parent\nKids\n🐻\nfifoage 6\nRename\nRemove\n📲\nSet up fifo's phone\nShare →\n🦋\nliloage 4\nRename\nRemove\n📲\nSet up lilo's phone\nShare →\n+ Add a kid\nDanger Zone\n\nChange password\n\nWe'll send a reset link to khalil.jerbi@otospex.com.\n\nChange…\n\nDelete household\n\nPermanently deletes all kids, tasks, rewards, and history.\n\nDelete…",
+    "links": [
+      {
+        "text": "Skip to content",
+        "href": "#main-content"
+      },
+      {
+        "text": "Pointly",
+        "href": "/dashboard"
+      }
+    ],
+    "buttons": [
+      "Family",
+      "Tasks",
+      "Rewards",
+      "Billing",
+      "Earn",
+      "Edit household name",
+      "Sign out",
+      "Revoke",
+      "+ Invite another parent",
+      "🐻",
+      "Rename",
+      "Remove",
+      "📲\nSet up fifo's phone\nShare →",
+      "🦋",
+      "Rename",
+      "Remove",
+      "📲\nSet up lilo's phone\nShare →",
+      "+ Add a kid",
+      "Change…",
+      "Delete…"
+    ],
+    "inputs": [
+      {
+        "type": "text",
+        "placeholder": "Your name",
+        "value": "",
+        "label": "Your name",
+        "name": ""
+      }
+    ]
+  },
+  {
+    "route": "/settings?tab=invites",
+    "text": "Skip to content\nSettings\nPointly\n/\nSettings\nFamily\nTasks\nRewards\nBilling\nEarn\nParents\nMy Family\nOwner\nYour name\nSign out\n⏳\n\nPending invite\n\nexpires 6/23/2026\n\nRevoke\n+ Invite another parent\nKids\n🐻\nfifoage 6\nRename\nRemove\n📲\nSet up fifo's phone\nShare →\n🦋\nliloage 4\nRename\nRemove\n📲\nSet up lilo's phone\nShare →\n+ Add a kid\nDanger Zone\n\nChange password\n\nWe'll send a reset link to khalil.jerbi@otospex.com.\n\nChange…\n\nDelete household\n\nPermanently deletes all kids, tasks, rewards, and history.\n\nDelete…",
+    "links": [
+      {
+        "text": "Skip to content",
+        "href": "#main-content"
+      },
+      {
+        "text": "Pointly",
+        "href": "/dashboard"
+      }
+    ],
+    "buttons": [
+      "Family",
+      "Tasks",
+      "Rewards",
+      "Billing",
+      "Earn",
+      "Edit household name",
+      "Sign out",
+      "Revoke",
+      "+ Invite another parent",
+      "🐻",
+      "Rename",
+      "Remove",
+      "📲\nSet up fifo's phone\nShare →",
+      "🦋",
+      "Rename",
+      "Remove",
+      "📲\nSet up lilo's phone\nShare →",
+      "+ Add a kid",
+      "Change…",
+      "Delete…"
+    ],
+    "inputs": [
+      {
+        "type": "text",
+        "placeholder": "Your name",
+        "value": "",
+        "label": "Your name",
+        "name": ""
+      }
+    ]
+  },
+  {
+    "route": "/settings?tab=referrals",
+    "text": "Skip to content\nSettings\nPointly\n/\nSettings\nFamily\nTasks\nRewards\nBilling\nEarn\nParents\nMy Family\nOwner\nYour name\nSign out\n⏳\n\nPending invite\n\nexpires 6/23/2026\n\nRevoke\n+ Invite another parent\nKids\n🐻\nfifoage 6\nRename\nRemove\n📲\nSet up fifo's phone\nShare →\n🦋\nliloage 4\nRename\nRemove\n📲\nSet up lilo's phone\nShare →\n+ Add a kid\nDanger Zone\n\nChange password\n\nWe'll send a reset link to khalil.jerbi@otospex.com.\n\nChange…\n\nDelete household\n\nPermanently deletes all kids, tasks, rewards, and history.\n\nDelete…",
+    "links": [
+      {
+        "text": "Skip to content",
+        "href": "#main-content"
+      },
+      {
+        "text": "Pointly",
+        "href": "/dashboard"
+      }
+    ],
+    "buttons": [
+      "Family",
+      "Tasks",
+      "Rewards",
+      "Billing",
+      "Earn",
+      "Edit household name",
+      "Sign out",
+      "Revoke",
+      "+ Invite another parent",
+      "🐻",
+      "Rename",
+      "Remove",
+      "📲\nSet up fifo's phone\nShare →",
+      "🦋",
+      "Rename",
+      "Remove",
+      "📲\nSet up lilo's phone\nShare →",
+      "+ Add a kid",
+      "Change…",
+      "Delete…"
+    ],
+    "inputs": [
+      {
+        "type": "text",
+        "placeholder": "Your name",
+        "value": "",
+        "label": "Your name",
+        "name": ""
+      }
+    ]
+  },
+  {
+    "route": "/settings?tab=billing",
+    "text": "Skip to content\nSettings\nPointly\n/\nSettings\nFamily\nTasks\nRewards\nBilling\nEarn\nParents\nMy Family\nOwner\nYour name\nSign out\n⏳\n\nPending invite\n\nexpires 6/23/2026\n\nRevoke\n+ Invite another parent\nKids\n🐻\nfifoage 6\nRename\nRemove\n📲\nSet up fifo's phone\nShare →\n🦋\nliloage 4\nRename\nRemove\n📲\nSet up lilo's phone\nShare →\n+ Add a kid\nDanger Zone\n\nChange password\n\nWe'll send a reset link to khalil.jerbi@otospex.com.\n\nChange…\n\nDelete household\n\nPermanently deletes all kids, tasks, rewards, and history.\n\nDelete…",
+    "links": [
+      {
+        "text": "Skip to content",
+        "href": "#main-content"
+      },
+      {
+        "text": "Pointly",
+        "href": "/dashboard"
+      }
+    ],
+    "buttons": [
+      "Family",
+      "Tasks",
+      "Rewards",
+      "Billing",
+      "Earn",
+      "Edit household name",
+      "Sign out",
+      "Revoke",
+      "+ Invite another parent",
+      "🐻",
+      "Rename",
+      "Remove",
+      "📲\nSet up fifo's phone\nShare →",
+      "🦋",
+      "Rename",
+      "Remove",
+      "📲\nSet up lilo's phone\nShare →",
+      "+ Add a kid",
+      "Change…",
+      "Delete…"
+    ],
+    "inputs": [
+      {
+        "type": "text",
+        "placeholder": "Your name",
+        "value": "",
+        "label": "Your name",
+        "name": ""
+      }
+    ]
+  }
+]

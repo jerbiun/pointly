@@ -93,6 +93,7 @@ class KidView extends Component
             'history' => $history,
             'weekStreak' => $bonusService->weekStreakDays($this->kid),
             'doubler' => $bonusService->todaysDoublerForKid($this->kid),
+            'daysUntilDoubler' => $bonusService->daysUntilDoubler($this->kid),
         ]);
     }
 }

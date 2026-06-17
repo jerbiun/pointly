@@ -16,6 +16,8 @@
         @endif
         @if($doubler && !$doubler->claimed_completion_id)
             <p class="mt-3 text-sm font-bold text-amber-700">✨ {{ __('pointly.kid.double_points') }}</p>
+        @elseif(isset($daysUntilDoubler) && $daysUntilDoubler > 0)
+            <p class="mt-3 text-sm font-semibold text-slate-600">{{ __('pointly.kid.doubler_progress', ['days' => $daysUntilDoubler]) }}</p>
         @endif
     </div>
 
@@ -50,7 +52,11 @@
                     @endif
                 </div>
             @empty
-                <p class="p-8 text-center text-slate-500">{{ __('pointly.kid.no_rewards') }}</p>
+                <div class="p-8 text-center text-slate-500">
+                    <div class="text-4xl">🎁</div>
+                    <p class="mt-2 font-bold">{{ __('pointly.kid.no_rewards_title') }}</p>
+                    <p class="text-sm">{{ __('pointly.kid.no_rewards_hint') }}</p>
+                </div>
             @endforelse
         </div>
     @else

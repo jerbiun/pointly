@@ -13,6 +13,7 @@ class Household extends Model
         'name',
         'owner_user_id',
         'referral_code',
+        'referral_page_name',
         'referred_by_household_id',
         'streak_enabled',
         'bonus_chore_enabled',

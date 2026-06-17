@@ -74,4 +74,29 @@ class BonusService
 
         return $days;
     }
+
+    public function daysUntilDoubler(Kid $kid): ?int
+    {
+        if (! $kid->household->bonus_chore_enabled) {
+            return null;
+        }
+
+        if ($this->todaysDoublerForKid($kid)) {
+            return 0;
+        }
+
+        $lastClaimed = TaskBonus::where('household_id', $kid->household_id)
+            ->where('kid_id', $kid->id)
+            ->whereNotNull('claimed_completion_id')
+            ->latest('date')
+            ->first();
+
+        if (! $lastClaimed) {
+            return 5;
+        }
+
+        $daysSince = $lastClaimed->date->diffInDays(today());
+
+        return max(0, 5 - $daysSince);
+    }
 }

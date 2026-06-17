@@ -1,4 +1,5 @@
 <div>
+    <p class="mb-2 text-xs font-bold text-slate-500">{{ __('pointly.settings.title') }} / {{ __('pointly.shortcuts.title') }}</p>
     <x-app.heading :title="__('pointly.shortcuts.title')" :description="__('pointly.shortcuts.description')" :border="false" />
 
     <div class="space-y-6">
@@ -7,16 +8,17 @@
             <p class="mt-2 text-sm text-slate-600">{{ __('pointly.shortcuts.siri_help') }}</p>
 
             @if($plainToken)
-                <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4">
+                <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4" x-data="{ copied: false }">
                     <p class="text-xs font-bold text-amber-900">{{ __('pointly.shortcuts.copy_once') }}</p>
-                    <code class="mt-2 block break-all text-sm">{{ $plainToken }}</code>
+                    <code class="mt-2 block break-all text-sm" id="shortcut-token">{{ $plainToken }}</code>
+                    <button type="button" x-on:click="navigator.clipboard.writeText(document.getElementById('shortcut-token').textContent); copied = true; setTimeout(() => copied = false, 2000)" class="mt-3 rounded-full bg-slate-950 px-4 py-2 text-xs font-black text-white" x-text="copied ? '{{ __('pointly.settings.copied') }}' : '{{ __('pointly.shortcuts.copy_token') }}'"></button>
                 </div>
             @elseif($hasToken)
                 <p class="mt-3 text-sm text-teal-700">{{ __('pointly.shortcuts.token_active') }}</p>
             @endif
 
             @if($isOwner)
-                <button wire:click="generateToken" class="mt-4 rounded-full bg-slate-950 px-5 py-2 text-sm font-black text-white">
+                <button wire:click="generateToken" wire:confirm="{{ __('pointly.shortcuts.regenerate_warning') }}" class="mt-4 rounded-full bg-slate-950 px-5 py-2 text-sm font-black text-white">
                     {{ $hasToken ? __('pointly.shortcuts.regenerate') : __('pointly.shortcuts.generate') }}
                 </button>
             @endif
@@ -30,20 +32,21 @@
 }</pre>
             </div>
 
-            @if($kids->isNotEmpty() && $tasks->isNotEmpty())
-                <div class="mt-4 grid gap-4 sm:grid-cols-2">
-                    <div>
-                        <p class="text-xs font-bold text-slate-500">{{ __('pointly.nav.kids') }}</p>
-                        @foreach($kids as $kid)
-                            <p class="text-sm">{{ $kid->id }} — {{ $kid->avatar_emoji }} {{ $kid->name }}</p>
-                        @endforeach
-                    </div>
-                    <div>
-                        <p class="text-xs font-bold text-slate-500">{{ __('pointly.nav.tasks') }}</p>
-                        @foreach($tasks as $task)
-                            <p class="text-sm">{{ $task->id }} — {{ $task->emoji }} {{ $task->name }}</p>
-                        @endforeach
-                    </div>
+            <ol class="mt-6 list-decimal space-y-2 ps-5 text-sm text-slate-600">
+                @foreach(__('pointly.shortcuts.setup_steps') as $step)
+                    <li>{{ $step }}</li>
+                @endforeach
+            </ol>
+
+            @if($tasks->isNotEmpty())
+                <div class="mt-6">
+                    <p class="text-xs font-bold text-slate-500">{{ __('pointly.nav.tasks') }}</p>
+                    @foreach($tasks as $task)
+                        <div class="mt-2 flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 text-sm" x-data="{ copied: false }">
+                            <span>{{ $task->id }} — {{ $task->emoji }} {{ $task->name }}</span>
+                            <button type="button" x-on:click="navigator.clipboard.writeText('{{ $task->id }}'); copied = true; setTimeout(() => copied = false, 2000)" class="text-xs font-bold text-teal-700" x-text="copied ? '{{ __('pointly.settings.copied') }}' : '{{ __('pointly.shortcuts.copy_id') }}'"></button>
+                        </div>
+                    @endforeach
                 </div>
             @endif
         </div>

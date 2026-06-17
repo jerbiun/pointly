@@ -44,6 +44,8 @@ class RewardClaimService
 
             app(WhatsAppService::class)->notifyRewardClaimed($household, $kid->name, $reward->name, $reward->point_cost);
 
+            app(ReferralService::class)->creditQualifyingReferral($household->fresh());
+
             return $redemption;
         });
     }

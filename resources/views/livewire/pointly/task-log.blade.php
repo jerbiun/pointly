@@ -14,7 +14,11 @@
             @endif
             <p class="mt-4 text-3xl font-black text-teal-700">{{ $successData['balance'] }} pts</p>
             <div class="mt-6 flex flex-col gap-2">
-                <button wire:click="logAnother" class="rounded-full bg-slate-950 py-3 text-sm font-black text-white">{{ __('pointly.log.log_another') }}</button>
+                <button wire:click="logAnother" class="rounded-full bg-slate-950 py-3 text-sm font-black text-white">{{ __('pointly.log.log_another_for', ['kid' => $successData['kid']]) }}</button>
+                <button wire:click="changeKid" class="rounded-full border border-slate-300 py-3 text-sm font-bold">{{ __('pointly.log.different_kid') }}</button>
+                @if($lastCompletionId)
+                    <button wire:click="undoLast" class="rounded-full border border-rose-300 py-3 text-sm font-bold text-rose-700">{{ __('pointly.log.undo') }}</button>
+                @endif
                 <a href="{{ route('dashboard') }}" wire:navigate class="rounded-full border border-slate-300 py-3 text-sm font-bold">{{ __('pointly.log.back_dashboard') }}</a>
             </div>
         </div>
@@ -35,7 +39,18 @@
 
             @if($selectedKid)
                 <div>
-                    <h3 class="mb-3 text-sm font-black uppercase tracking-wider text-slate-400">{{ __('pointly.log.select_task') }}</h3>
+                    <div class="mb-4 flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4">
+                        <div class="flex items-center gap-3">
+                            <span class="text-3xl">{{ $selectedKid->avatar_emoji }}</span>
+                            <div>
+                                <p class="font-bold text-slate-950">{{ $selectedKid->name }}</p>
+                                <p class="text-sm text-slate-500">{{ $selectedKid->points_balance }} pts</p>
+                            </div>
+                        </div>
+                        <button wire:click="changeKid" class="text-sm font-bold text-teal-700">{{ __('pointly.log.change_kid') }}</button>
+                    </div>
+
+                    <h3 class="mb-3 text-sm font-black uppercase tracking-wider text-slate-400">{{ __('pointly.log.pick_task') }}</h3>
                     <div class="space-y-2">
                         @foreach($tasks as $task)
                             @php $done = in_array($task->id, $completedToday); @endphp
@@ -49,17 +64,20 @@
                                 @if($doublerTaskId === $task->id && !$done)
                                     <span class="text-xs font-black text-amber-700">{{ __('pointly.bonus.doubler_task') }}</span>
                                 @endif
-                                <span class="text-sm font-bold text-teal-700">{{ $task->points }} pts</span>
+                                <span class="text-sm font-bold text-teal-700">+{{ $task->points }} pts</span>
                                 @if($done)
-                                    <span class="text-xs text-slate-400">{{ __('pointly.log.completed_today') }}</span>
+                                    <span class="text-xs font-semibold text-slate-400">{{ __('pointly.log.done') }}</span>
                                 @endif
                             </button>
                         @endforeach
                     </div>
 
-                    @if($selectedTaskId)
-                        <button wire:click="logTask" class="mt-4 w-full rounded-full bg-teal-600 py-3 text-sm font-black text-white">{{ __('pointly.log.confirm') }}</button>
-                    @endif
+                    <div class="mt-4 flex gap-2">
+                        @if($selectedTaskId)
+                            <button wire:click="logTask" class="flex-1 rounded-full bg-teal-600 py-3 text-sm font-black text-white">{{ __('pointly.log.confirm') }}</button>
+                        @endif
+                        <a href="{{ route('dashboard') }}" wire:navigate class="rounded-full border border-slate-300 px-4 py-3 text-sm font-bold">{{ __('pointly.common.cancel') }}</a>
+                    </div>
                 </div>
             @endif
         </div>

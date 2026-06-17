@@ -12,7 +12,7 @@ use Illuminate\Validation\ValidationException;
 
 class InviteService
 {
-    public function create(Household $household, string $email, User $invitedBy): HouseholdInvite
+    public function create(Household $household, ?string $email, User $invitedBy): HouseholdInvite
     {
         if (! $household->isOwner($invitedBy)) {
             throw ValidationException::withMessages([
@@ -20,19 +20,21 @@ class InviteService
             ]);
         }
 
-        $email = strtolower(trim($email));
+        $email = $email ? strtolower(trim($email)) : null;
 
-        if ($household->members()->whereHas('user', fn ($q) => $q->where('email', $email))->exists()) {
-            throw ValidationException::withMessages([
-                'email' => [__('pointly.invites.already_member')],
-            ]);
+        if ($email) {
+            if ($household->members()->whereHas('user', fn ($q) => $q->where('email', $email))->exists()) {
+                throw ValidationException::withMessages([
+                    'email' => [__('pointly.invites.already_member')],
+                ]);
+            }
+
+            $household->invites()
+                ->where('email', $email)
+                ->whereNull('accepted_at')
+                ->where('expires_at', '>', now())
+                ->delete();
         }
-
-        $household->invites()
-            ->where('email', $email)
-            ->whereNull('accepted_at')
-            ->where('expires_at', '>', now())
-            ->delete();
 
         return HouseholdInvite::create([
             'household_id' => $household->id,
@@ -63,7 +65,7 @@ class InviteService
             ]);
         }
 
-        if (strtolower($user->email) !== strtolower($invite->email)) {
+        if ($invite->email && strtolower($user->email) !== strtolower($invite->email)) {
             throw ValidationException::withMessages([
                 'email' => [__('pointly.invites.email_mismatch')],
             ]);

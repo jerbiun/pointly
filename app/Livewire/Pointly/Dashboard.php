@@ -7,6 +7,7 @@ use App\Models\Household;
 use App\Models\Kid;
 use App\Models\Redemption;
 use App\Models\Reward;
+use App\Services\InsightsService;
 use App\Services\RewardClaimService;
 use App\Services\TaskLogService;
 use Livewire\Component;
@@ -34,7 +35,12 @@ class Dashboard extends Component
         $rewardClaimService->reverse($redemption);
     }
 
-    public function render()
+    public function dismissSetupChecklist(): void
+    {
+        auth()->user()->update(['setup_checklist_dismissed_at' => now()]);
+    }
+
+    public function render(InsightsService $insightsService)
     {
         $kids = $this->household->activeKids()->get();
 
@@ -43,6 +49,18 @@ class Dashboard extends Component
             ->whereNull('reversed_at')
             ->whereDate('completed_at', today())
             ->count();
+
+        $todayPoints = Completion::query()
+            ->where('household_id', $this->household->id)
+            ->whereNull('reversed_at')
+            ->whereDate('completed_at', today())
+            ->sum('points_earned');
+
+        $yesterdayPoints = Completion::query()
+            ->where('household_id', $this->household->id)
+            ->whereNull('reversed_at')
+            ->whereDate('completed_at', today()->subDay())
+            ->sum('points_earned');
 
         $activities = collect();
 
@@ -86,12 +104,27 @@ class Dashboard extends Component
             && $this->household->activeTasks()->exists()
             && $this->household->activeRewards()->exists();
 
+        $checklistDismissed = auth()->user()->setup_checklist_dismissed_at !== null;
+        $insights = $insightsService->forHousehold($this->household);
+
+        $hour = now()->hour;
+        $greeting = match (true) {
+            $hour < 12 => __('pointly.dashboard.greeting_morning'),
+            $hour < 18 => __('pointly.dashboard.greeting_afternoon'),
+            default => __('pointly.dashboard.greeting_evening'),
+        };
+
         return view('livewire.pointly.dashboard', [
             'kids' => $kids,
             'todayCompletions' => $todayCompletions,
+            'todayPoints' => $todayPoints,
+            'yesterdayPoints' => $yesterdayPoints,
             'activities' => $activities,
             'nextRewards' => $nextRewards,
             'setupComplete' => $setupComplete,
+            'checklistDismissed' => $checklistDismissed,
+            'insights' => $insights,
+            'greeting' => $greeting,
         ]);
     }
 }

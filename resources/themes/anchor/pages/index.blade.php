@@ -1,9 +1,16 @@
 <?php
+    use App\Models\Household;
     use function Laravel\Folio\{middleware, name};
     name('home');
 
     if (request()->has('ref')) {
         session(['referral_code' => request('ref')]);
+    }
+
+    $referrerHousehold = null;
+    $refCode = session('referral_code') ?? request('ref');
+    if ($refCode) {
+        $referrerHousehold = Household::where('referral_code', strtoupper($refCode))->first();
     }
 
     $demoSlides = [
@@ -78,7 +85,9 @@
 >
     @if(session('referral_code') || request('ref'))
         <div class="border-b border-[#f5a623]/30 bg-[#fff8ec] px-4 py-3 text-center text-sm font-bold text-[#2a2622]">
-            {{ __('pointly.referrals.banner') }}
+            {{ __('pointly.referrals.invited_by', [
+                'name' => $referrerHousehold?->referral_page_name ?: __('pointly.referrals.page_name_default'),
+            ]) }}
         </div>
     @endif
 

@@ -141,3 +141,16 @@ https://github.com/filamentphp/filament/blob/4.x/docs/01-introduction/02-install
 
 /* Required by widgets */
 @import '../../../../../vendor/filament/widgets/resources/css/index.css';
+
+/* Pointly authenticated app shell */
+.pointly-app {
+  font-family: "Nunito", system-ui, sans-serif;
+  color: #2a2622;
+  background-color: #f4f1ec;
+}
+
+.pointly-app .font-display,
+.pointly-app h1,
+.pointly-app h2 {
+  font-family: "Fredoka", system-ui, sans-serif;
+}

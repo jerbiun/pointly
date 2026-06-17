@@ -7,6 +7,7 @@ use App\Models\Household;
 use App\Models\HouseholdMember;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class HouseholdService
 {
@@ -46,5 +47,24 @@ class HouseholdService
     public function forUser(User $user): ?Household
     {
         return $user->household();
+    }
+
+    public function deleteHousehold(Household $household, User $user, string $confirmationName): void
+    {
+        if (! $household->isOwner($user)) {
+            throw ValidationException::withMessages([
+                'deleteHouseholdName' => __('pointly.settings.delete_owner_only'),
+            ]);
+        }
+
+        if (trim($confirmationName) !== $household->name) {
+            throw ValidationException::withMessages([
+                'deleteHouseholdName' => __('pointly.settings.delete_name_mismatch'),
+            ]);
+        }
+
+        DB::transaction(function () use ($household) {
+            $household->delete();
+        });
     }
 }

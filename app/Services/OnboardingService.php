@@ -72,7 +72,6 @@ class OnboardingService
 
             $household->update(['onboarding_completed' => true]);
 
-            app(ReferralService::class)->creditQualifyingSignup($household->fresh());
             app(AnalyticsService::class)->track('onboarding_completed', $household->fresh(), $user);
 
             return $household->fresh();

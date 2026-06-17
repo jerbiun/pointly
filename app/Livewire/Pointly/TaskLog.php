@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Pointly;
 
+use App\Models\Completion;
 use App\Models\Household;
 use App\Models\HouseholdTask;
 use App\Models\Kid;
@@ -18,6 +19,8 @@ class TaskLog extends Component
     public bool $showSuccess = false;
 
     public ?array $successData = null;
+
+    public ?int $lastCompletionId = null;
 
     public Household $household;
 
@@ -44,6 +47,7 @@ class TaskLog extends Component
         $task = HouseholdTask::where('household_id', $this->household->id)->findOrFail($this->selectedTaskId);
 
         $completion = $taskLogService->log($this->household, $kid, $task, auth()->user());
+        $this->lastCompletionId = $completion->id;
         $kid = $kid->fresh();
         $milestone = app(BonusService::class)->streakMilestone($kid->current_streak);
 
@@ -65,6 +69,32 @@ class TaskLog extends Component
         $this->showSuccess = false;
         $this->successData = null;
         $this->selectedTaskId = null;
+        $this->lastCompletionId = null;
+    }
+
+    public function changeKid(): void
+    {
+        $this->selectedKidId = null;
+        $this->selectedTaskId = null;
+        $this->showSuccess = false;
+        $this->successData = null;
+        $this->lastCompletionId = null;
+    }
+
+    public function undoLast(TaskLogService $taskLogService): void
+    {
+        if (! $this->lastCompletionId) {
+            return;
+        }
+
+        $completion = Completion::where('household_id', $this->household->id)
+            ->find($this->lastCompletionId);
+
+        if ($completion && ! $completion->reversed_at) {
+            $taskLogService->reverse($completion);
+        }
+
+        $this->changeKid();
     }
 
     public function render(BonusService $bonusService)

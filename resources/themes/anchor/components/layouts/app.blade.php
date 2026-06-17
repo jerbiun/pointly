@@ -2,6 +2,9 @@
 <html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
     @include('theme::partials.head', ['seo' => ($seo ?? null) ])
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
     <!-- Used to add dark mode right away, adding here prevents any flicker -->
     <script>
         if (typeof(Storage) !== "undefined") {
@@ -18,7 +21,9 @@
         });
     </script>
 </head>
-<body x-data class="flex flex-col lg:min-h-screen bg-zinc-50 dark:bg-zinc-900 @if(config('wave.dev_bar')){{ 'pb-10' }}@endif">
+<body x-data class="pointly-app flex flex-col lg:min-h-screen @if(config('wave.dev_bar')){{ 'pb-10' }}@endif">
+
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-slate-950 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white">{{ __('pointly.accessibility.skip_to_content') }}</a>
 
     <x-app.sidebar />
 
@@ -44,8 +49,8 @@
             <x-app.user-menu position="top" />
         </header>
         {{-- End Mobile Header --}}
-        <main class="flex flex-col flex-1 xl:px-0 lg:pt-4 lg:h-screen">
-            <div class="overflow-hidden flex-1 h-full bg-white border-t border-l-0 lg:border-l dark:bg-zinc-800 lg:rounded-tl-xl border-zinc-200/70 dark:border-zinc-700">
+        <main id="main-content" class="flex flex-col flex-1 xl:px-0 lg:pt-4 lg:h-screen">
+            <div class="overflow-hidden flex-1 h-full bg-[#faf8f5] border-t border-l-0 lg:border-l lg:rounded-tl-xl border-slate-200/70">
                 <div class="px-5 w-full h-full sm:px-8 lg:overflow-y-scroll scrollbar-hidden lg:pt-5 lg:px-5">
                     {{ $slot }}
                 </div>

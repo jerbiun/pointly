@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\HouseholdRole;
+use App\Models\Completion;
 use App\Models\Household;
 use App\Models\HouseholdMember;
 use App\Models\HouseholdTask;
@@ -77,7 +78,7 @@ test('owner can invite co-parent', function () {
         ->and($invite->isValid())->toBeTrue();
 });
 
-test('referral credits pro month to referrer on qualifying signup', function () {
+test('referral stays pending until referee qualifies then credits both households', function () {
     $referrerUser = User::factory()->create();
     $referrer = Household::create(['name' => 'Referrer', 'owner_user_id' => $referrerUser->id]);
     HouseholdMember::create(['household_id' => $referrer->id, 'user_id' => $referrerUser->id, 'role' => HouseholdRole::Owner]);
@@ -93,8 +94,50 @@ test('referral credits pro month to referrer on qualifying signup', function () 
 
     $referral = Referral::where('referrer_household_id', $referrer->id)->first();
     expect($referral)->not->toBeNull()
-        ->and($referral->status)->toBe('credited')
-        ->and($referrerUser->fresh()->onTrial())->toBeTrue();
+        ->and($referral->status)->toBe('pending');
+
+    $refereeHousehold = $refereeUser->fresh()->household();
+    $kid = $refereeHousehold->activeKids()->first();
+    $kid->update(['points_balance' => 500]);
+
+    $rewardA = Reward::create(['household_id' => $refereeHousehold->id, 'name' => 'A', 'point_cost' => 10]);
+    $rewardB = Reward::create(['household_id' => $refereeHousehold->id, 'name' => 'B', 'point_cost' => 10]);
+
+    $claimService = app(RewardClaimService::class);
+
+    \Illuminate\Support\Carbon::setTestNow(now()->subDays(2));
+    $claimService->claim($kid, $rewardA);
+
+    \Illuminate\Support\Carbon::setTestNow(now()->subDay());
+    Completion::create([
+        'household_id' => $refereeHousehold->id,
+        'kid_id' => $kid->id,
+        'household_task_id' => HouseholdTask::create(['household_id' => $refereeHousehold->id, 'name' => 'T', 'points' => 5])->id,
+        'points_earned' => 5,
+        'completed_at' => now(),
+    ]);
+
+    \Illuminate\Support\Carbon::setTestNow(now());
+    $claimService->claim($kid->fresh(), $rewardB);
+
+    $referral->refresh();
+    expect($referral->status)->toBe('credited')
+        ->and($referrerUser->fresh()->onTrial())->toBeTrue()
+        ->and($refereeUser->fresh()->onTrial())->toBeTrue();
+
+    \Illuminate\Support\Carbon::setTestNow();
+});
+
+test('owner can create invite link without email', function () {
+    $user = User::factory()->create();
+    $household = Household::create(['name' => 'Test', 'owner_user_id' => $user->id, 'onboarding_completed' => true]);
+    HouseholdMember::create(['household_id' => $household->id, 'user_id' => $user->id, 'role' => HouseholdRole::Owner]);
+
+    $invite = app(InviteService::class)->create($household, null, $user);
+
+    expect($invite->email)->toBeNull()
+        ->and($invite->isValid())->toBeTrue()
+        ->and(app(InviteService::class)->inviteLink($invite))->toContain('/invite?token=');
 });
 
 test('kid view page is accessible with public token', function () {

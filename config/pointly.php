@@ -29,6 +29,25 @@ return [
 
     'referral_max_months' => 12,
 
+    'referral_qualification' => [
+        'min_redemptions' => 2,
+        'min_active_days' => 3,
+    ],
+
+    'quick_start_rewards' => [
+        ['name' => 'Soirée cinéma', 'emoji' => '🎬', 'point_cost' => 100],
+        ['name' => 'Glace', 'emoji' => '🍦', 'point_cost' => 75],
+        ['name' => '30 min écran', 'emoji' => '📱', 'point_cost' => 50],
+    ],
+
+    'billing' => [
+        'monthly_price' => '$2 CAD',
+        'monthly_label' => 'per month',
+        'annual_price' => '$20 CAD',
+        'annual_label' => 'per year',
+        'annual_savings' => 'save ~17%',
+    ],
+
     'analytics' => [
         'enabled' => env('POINTLY_ANALYTICS_ENABLED', true),
     ],

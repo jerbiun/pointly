@@ -31,6 +31,7 @@ class User extends WaveUser
             'social_links' => 'array',
             'privacy_settings' => 'array',
             'deletion_scheduled_at' => 'datetime',
+            'setup_checklist_dismissed_at' => 'datetime',
         ];
     }
 
