@@ -82,6 +82,7 @@ return [
         'different_kid' => 'Autre enfant',
         'change_kid' => 'changer',
         'pick_task' => 'Choisir une tâche',
+        'confirm_title' => 'Confirmer la validation',
         'done' => 'fait',
         'undo' => 'Annuler',
         'back_dashboard' => 'Retour au tableau de bord',

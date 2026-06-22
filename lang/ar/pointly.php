@@ -82,6 +82,7 @@ return [
         'different_kid' => 'طفل آخر',
         'change_kid' => 'تغيير',
         'pick_task' => 'اختر مهمة',
+        'confirm_title' => 'تأكيد التسجيل',
         'done' => 'تم',
         'undo' => 'تراجع',
         'back_dashboard' => 'العودة للوحة التحكم',

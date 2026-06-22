@@ -36,6 +36,11 @@ class TaskLog extends Component
         $this->showSuccess = false;
     }
 
+    public function selectTask(int $taskId): void
+    {
+        $this->selectedTaskId = $taskId;
+    }
+
     public function logTask(TaskLogService $taskLogService): void
     {
         $this->validate([
