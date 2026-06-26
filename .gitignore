@@ -45,4 +45,7 @@ resources/plugins/*
 !resources/plugins/
 !resources/plugins/installed.json
 /.playwright-mcp/*
+/nativephp
+/auth.json
+
 /.playwright-mcp
