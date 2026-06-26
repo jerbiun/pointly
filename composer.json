@@ -88,6 +88,14 @@
         "dev": [
             "Composer\\Config::disableProcessTimeout",
             "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite"
+        ],
+        "native:setup": [
+            "@composer require nativephp/mobile",
+            "@php artisan native:install --force --with-icu"
+        ],
+        "native:apk": [
+            "@npm run build",
+            "@php artisan native:package android --build-type=release --no-tty"
         ]
     },
     "config": {
@@ -102,5 +110,11 @@
         }
     },
     "minimum-stability": "stable",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://nativephp.composer.sh"
+        }
+    ]
 }

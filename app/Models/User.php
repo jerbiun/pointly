@@ -9,11 +9,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 use Spatie\Permission\Models\Role;
+use Tymon\JWTAuth\Contracts\JWTSubject;
 use Wave\ActivityLog;
 use Wave\Traits\HasProfileKeyValues;
 use Wave\User as WaveUser;
 
-class User extends WaveUser
+class User extends WaveUser implements JWTSubject
 {
     use HasFactory, HasProfileKeyValues, Notifiable, SoftDeletes;
 
@@ -53,6 +54,22 @@ class User extends WaveUser
     public function ownsHousehold(): HasOne
     {
         return $this->hasOne(Household::class, 'owner_user_id');
+    }
+
+    /**
+     * Get the identifier that will be stored in the subject claim of the JWT.
+     */
+    public function getJWTIdentifier(): mixed
+    {
+        return $this->getKey();
+    }
+
+    /**
+     * Return a key value array, containing any custom claims to be added to the JWT.
+     */
+    public function getJWTCustomClaims(): array
+    {
+        return [];
     }
 
     protected static function boot()

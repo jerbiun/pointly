@@ -1,0 +1,8 @@
+{
+    "http-basic": {
+        "nativephp.composer.sh": {
+            "username": "your-purchase-email@example.com",
+            "password": "your-nativephp-license-key"
+        }
+    }
+}
