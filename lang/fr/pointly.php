@@ -419,6 +419,9 @@ return [
             'title' => 'Batal - Taches, points et recompenses pour les familles',
             'description' => 'Un systeme simple pour transformer les routines en habitudes: points, recompenses et progression familiale.',
         ],
+        'android' => [
+            'download' => 'Telecharger l\'application Android',
+        ],
         'nav' => [
             'how_it_works' => 'Comment ca marche',
             'pricing' => 'Prix',

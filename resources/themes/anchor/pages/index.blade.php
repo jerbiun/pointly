@@ -119,6 +119,13 @@
 
             <a href="{{ route('register') }}" wire:navigate class="pointly-cta-btn">{{ __('pointly.marketing.hero.cta') }}</a>
 
+            <a href="/pointly-android.apk" download class="pointly-android-btn">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <path d="M17.523 15.341c-.583 0-1.057-.473-1.057-1.057 0-.583.474-1.057 1.057-1.057.584 0 1.057.474 1.057 1.057 0 .584-.473 1.057-1.057 1.057m-11.046 0c-.583 0-1.057-.473-1.057-1.057 0-.583.474-1.057 1.057-1.057.584 0 1.057.474 1.057 1.057 0 .584-.473 1.057-1.057 1.057m11.43-6.063l2.108-3.652a.42.42 0 00-.153-.573.42.42 0 00-.573.154l-2.135 3.698c-1.62-.741-3.446-1.155-5.354-1.155s-3.734.414-5.354 1.155L4.311 5.207a.42.42 0 00-.573-.154.42.42 0 00-.154.573l2.108 3.652C2.073 11.387.225 14.704 0 18.5h24c-.225-3.796-2.073-7.113-5.093-9.222"/>
+                </svg>
+                <span>{{ __('pointly.marketing.android.download') }}</span>
+            </a>
+
             <p class="pointly-hero-trust">{{ __('pointly.marketing.hero.trust') }}</p>
         </div>
     </section>

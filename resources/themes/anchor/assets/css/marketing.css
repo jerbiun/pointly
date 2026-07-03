@@ -150,6 +150,31 @@
   box-shadow: none;
 }
 
+.pointly-android-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-pointly-fg);
+  color: #fff;
+  padding: clamp(12px, 2.5vw, 16px) clamp(20px, 4vw, 32px);
+  border-radius: 16px;
+  font-size: clamp(0.9375rem, 2.5vw, 1.0625rem);
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: 14px;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.pointly-android-btn:hover {
+  opacity: 0.9;
+  transform: translateY(1px);
+}
+
+.pointly-android-btn:active {
+  transform: translateY(3px);
+  opacity: 0.85;
+}
+
 .pointly-hero-trust {
   font-size: 0.8125rem;
   color: var(--color-pointly-faint);
