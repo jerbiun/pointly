@@ -19,6 +19,12 @@ class Onboarding extends Component
 
     public function addKid(): void
     {
+        $limit = config('pointly.free_limits.kids', 2);
+
+        if (! auth()->user()->subscriber() && ! auth()->user()->onTrial() && count($this->kids) >= $limit) {
+            return;
+        }
+
         $this->kids[] = ['name' => '', 'avatar_emoji' => '🧒', 'age_group' => '5-8'];
     }
 
@@ -53,11 +59,15 @@ class Onboarding extends Component
 
     public function complete(OnboardingService $onboardingService): void
     {
+        $isPro = auth()->user()->subscriber() || auth()->user()->onTrial();
+        $kidLimit = $isPro ? null : config('pointly.free_limits.kids', 2);
+        $taskLimit = $isPro ? null : config('pointly.free_limits.tasks', 5);
+
         $this->validate([
             'householdName' => 'required|string|max:100',
-            'kids' => 'required|array|min:1',
+            'kids' => ['required', 'array', 'min:1', $kidLimit ? 'max:'.$kidLimit : 'nullable'],
             'kids.*.name' => 'required|string|max:50',
-            'selectedTasks' => 'required|array|min:1',
+            'selectedTasks' => ['required', 'array', 'min:1', $taskLimit ? 'max:'.$taskLimit : 'nullable'],
         ]);
 
         $referralCode = session('referral_code');

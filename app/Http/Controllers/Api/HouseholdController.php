@@ -112,11 +112,13 @@ class HouseholdController extends Controller
             'onboarding_completed' => (bool) $household->onboarding_completed,
             'is_pro' => $household->isPro(),
             'limits' => [
+                'households' => $household->limit('households'),
                 'kids' => $household->limit('kids'),
                 'tasks' => $household->limit('tasks'),
                 'rewards' => $household->limit('rewards'),
             ],
             'can_add' => [
+                'households' => $household->canAdd('households'),
                 'kids' => $household->canAdd('kids'),
                 'tasks' => $household->canAdd('tasks'),
                 'rewards' => $household->canAdd('rewards'),

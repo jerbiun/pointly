@@ -146,6 +146,25 @@ class Household extends Model
         return config("pointly.free_limits.{$key}");
     }
 
+    /**
+     * Check if a user can create another household (before a Household
+     * instance exists). Pro users are unlimited.
+     */
+    public static function userCanCreateHousehold(User $user): bool
+    {
+        if ($user->subscriber() || $user->onTrial()) {
+            return true;
+        }
+
+        $limit = config('pointly.free_limits.households');
+
+        if ($limit === null) {
+            return true;
+        }
+
+        return $user->ownsHousehold()->count() < $limit;
+    }
+
     public function canAdd(string $resource): bool
     {
         $limit = $this->limit($resource);
@@ -155,6 +174,7 @@ class Household extends Model
         }
 
         return match ($resource) {
+            'households' => $this->owner && $this->owner->ownsHousehold()->count() < $limit,
             'kids' => $this->activeKids()->count() < $limit,
             'tasks' => $this->activeTasks()->count() < $limit,
             'rewards' => $this->activeRewards()->count() < $limit,

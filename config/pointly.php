@@ -2,6 +2,7 @@
 
 return [
     'free_limits' => [
+        'households' => 1,
         'kids' => 2,
         'tasks' => 5,
         'rewards' => 3,

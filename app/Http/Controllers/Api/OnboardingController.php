@@ -31,11 +31,11 @@ class OnboardingController extends Controller
     {
         $data = $request->validate([
             'household_name' => ['required', 'string', 'max:100'],
-            'kids' => ['required', 'array', 'min:1'],
+            'kids' => ['required', 'array', 'min:1', 'max:2'],
             'kids.*.name' => ['required', 'string', 'max:50'],
             'kids.*.avatar_emoji' => ['nullable', 'string', 'max:10'],
             'kids.*.age_group' => ['nullable', 'string', 'max:20'],
-            'selected_task_indexes' => ['required', 'array', 'min:1'],
+            'selected_task_indexes' => ['required', 'array', 'min:1', 'max:5'],
             'selected_task_indexes.*' => ['integer'],
             'referral_code' => ['nullable', 'string', 'max:32'],
         ]);

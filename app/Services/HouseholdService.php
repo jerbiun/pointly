@@ -17,6 +17,12 @@ class HouseholdService
 
     public function createForUser(User $user, string $name, ?string $referralCode = null): Household
     {
+        if (! Household::userCanCreateHousehold($user)) {
+            throw ValidationException::withMessages([
+                'household' => [__('pointly.errors.limit_reached')],
+            ]);
+        }
+
         return DB::transaction(function () use ($user, $name, $referralCode) {
             $referredBy = null;
 

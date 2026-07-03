@@ -8,6 +8,7 @@ use App\Models\Kid;
 use App\Models\Reward;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class OnboardingService
 {
@@ -30,6 +31,12 @@ class OnboardingService
                     continue;
                 }
 
+                if (! $household->canAdd('kids')) {
+                    throw ValidationException::withMessages([
+                        'kids' => [__('pointly.errors.limit_reached')],
+                    ]);
+                }
+
                 Kid::create([
                     'household_id' => $household->id,
                     'name' => $kidData['name'],
@@ -43,6 +50,12 @@ class OnboardingService
             foreach ($selectedTaskKeys as $index => $key) {
                 if (! isset($starterTasks[$key])) {
                     continue;
+                }
+
+                if (! $household->canAdd('tasks')) {
+                    throw ValidationException::withMessages([
+                        'tasks' => [__('pointly.errors.limit_reached')],
+                    ]);
                 }
 
                 $task = $starterTasks[$key];

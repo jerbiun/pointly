@@ -11,10 +11,12 @@ use App\Models\Kid;
 use App\Models\Referral;
 use App\Models\Reward;
 use App\Models\User;
+use App\Services\HouseholdService;
 use App\Services\InviteService;
 use App\Services\OnboardingService;
 use App\Services\RewardClaimService;
 use App\Services\TaskLogService;
+use Illuminate\Validation\ValidationException;
 
 test('onboarding creates household with kids tasks and rewards', function () {
     $user = User::factory()->create();
@@ -148,4 +150,71 @@ test('kid view page is accessible with public token', function () {
     $this->get('/kid?id='.$kid->public_token)
         ->assertOk()
         ->assertSee('Kid');
+});
+
+// ──────────────────────────────────────────────────────────────
+// Free-plan limit enforcement tests
+// ──────────────────────────────────────────────────────────────
+
+test('free user cannot create a second household', function () {
+    $user = User::factory()->create();
+
+    app(HouseholdService::class)->createForUser($user, 'First Family');
+
+    expect($user->ownsHousehold()->count())->toBe(1)
+        ->and(Household::userCanCreateHousehold($user))->toBeFalse();
+
+    expect(fn () => app(HouseholdService::class)->createForUser($user, 'Second Family'))
+        ->toThrow(ValidationException::class);
+});
+
+test('onboarding rejects more than free limit of kids', function () {
+    $user = User::factory()->create();
+
+    $kids = [
+        ['name' => 'Kid 1', 'avatar_emoji' => '🧒', 'age_group' => '5-8'],
+        ['name' => 'Kid 2', 'avatar_emoji' => '🦁', 'age_group' => '5-8'],
+        ['name' => 'Kid 3', 'avatar_emoji' => '🦊', 'age_group' => '5-8'],
+    ];
+
+    expect(fn () => app(OnboardingService::class)->complete($user, 'Big Family', $kids, [0]))
+        ->toThrow(ValidationException::class);
+});
+
+test('onboarding rejects more than free limit of tasks', function () {
+    $user = User::factory()->create();
+
+    $taskIndexes = [0, 1, 2, 3, 4, 5]; // 6 tasks, limit is 5
+
+    expect(fn () => app(OnboardingService::class)->complete(
+        $user,
+        'Busy Family',
+        [['name' => 'Kid', 'avatar_emoji' => '🧒', 'age_group' => '5-8']],
+        $taskIndexes,
+    ))->toThrow(ValidationException::class);
+});
+
+test('canAdd returns false when free limit reached for kids', function () {
+    $user = User::factory()->create();
+    $household = Household::create(['name' => 'Test', 'owner_user_id' => $user->id, 'onboarding_completed' => true]);
+    HouseholdMember::create(['household_id' => $household->id, 'user_id' => $user->id, 'role' => HouseholdRole::Owner]);
+
+    Kid::create(['household_id' => $household->id, 'name' => 'Kid 1']);
+    Kid::create(['household_id' => $household->id, 'name' => 'Kid 2']);
+
+    expect($household->canAdd('kids'))->toBeFalse()
+        ->and($household->limit('kids'))->toBe(2);
+});
+
+test('canAdd returns false when free limit reached for tasks', function () {
+    $user = User::factory()->create();
+    $household = Household::create(['name' => 'Test', 'owner_user_id' => $user->id, 'onboarding_completed' => true]);
+    HouseholdMember::create(['household_id' => $household->id, 'user_id' => $user->id, 'role' => HouseholdRole::Owner]);
+
+    for ($i = 0; $i < 5; $i++) {
+        HouseholdTask::create(['household_id' => $household->id, 'name' => "Task {$i}", 'points' => 5]);
+    }
+
+    expect($household->canAdd('tasks'))->toBeFalse()
+        ->and($household->limit('tasks'))->toBe(5);
 });
